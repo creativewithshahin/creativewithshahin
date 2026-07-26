@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel | creativewithshahin</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-0:#05070f; --bg-1:#080d20; --bg-2:#0c1330;
+  --primary:#2e7cf6; --secondary:#22d3ee; --accent:#a855f7;
+  --success:#10b981; --warning:#f5a623; --danger:#ef4444;
+  --glass-bg:rgba(255,255,255,0.055); --glass-bg-strong:rgba(255,255,255,0.09);
+  --glass-border:rgba(255,255,255,0.14);
+  --text-0:#f6f8ff; --text-1:#c3cce8; --text-2:#8b96bd;
+  --radius-lg:22px; --radius-md:14px;
+  --ease:cubic-bezier(.16,.84,.44,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:
+    radial-gradient(ellipse 900px 600px at 15% -10%, rgba(46,124,246,0.16), transparent 60%),
+    radial-gradient(ellipse 800px 700px at 110% 10%, rgba(168,85,247,0.14), transparent 55%),
+    linear-gradient(180deg, var(--bg-0), var(--bg-1) 30%, var(--bg-2) 70%, var(--bg-0));
+  background-attachment:fixed;
+  color:var(--text-0); min-height:100vh;
+}
+.glass{background:var(--glass-bg);border:1px solid var(--glass-border);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);border-radius:var(--radius-lg);box-shadow:0 8px 32px rgba(0,0,0,0.35);}
+a{color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+input,textarea,select{font-family:inherit;}
+
+/* ---------- login screen ---------- */
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+.login-card{width:100%;max-width:380px;padding:36px;text-align:center;}
+.login-card h1{font-size:20px;margin-bottom:6px;}
+.login-card p{font-size:13.5px;color:var(--text-2);margin-bottom:24px;}
+.login-card input{width:100%;padding:13px 16px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid var(--glass-border);color:var(--text-0);font-size:14.5px;margin-bottom:14px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-weight:600;font-size:14px;border:none;width:100%;transition:transform .2s var(--ease);}
+.btn:hover{transform:translateY(-2px);}
+.btn-ghost{background:var(--glass-bg-strong);border:1px solid var(--glass-border);color:var(--text-0);}
+.btn-sm{width:auto;padding:9px 16px;font-size:13px;}
+.btn-danger{background:linear-gradient(135deg,var(--danger),#b91c1c);}
+.login-error{color:var(--danger);font-size:13px;margin-bottom:10px;display:none;}
+.login-note{font-size:11.5px;color:var(--text-2);margin-top:18px;opacity:0.8;line-height:1.5;}
+
+/* ---------- dashboard layout ---------- */
+#dashboard{display:none;min-height:100vh;}
+.admin-shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh;}
+.sidebar{padding:24px 14px;border-right:1px solid var(--glass-border);position:sticky;top:0;height:100vh;overflow-y:auto;}
+.sidebar-brand{display:flex;align-items:center;gap:10px;padding:0 10px 20px;font-weight:700;font-size:15px;}
+.sidebar-brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;}
+.tab-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 14px;border-radius:12px;background:none;border:none;color:var(--text-1);font-size:13.5px;font-weight:500;margin-bottom:2px;}
+.tab-btn:hover{background:rgba(255,255,255,0.05);color:var(--text-0);}
+.tab-btn.active{background:var(--glass-bg-strong);color:var(--text-0);border:1px solid var(--glass-border);}
+.sidebar-foot{padding:14px 10px 0;margin-top:14px;border-top:1px solid var(--glass-border);}
+.view-site-link{display:block;font-size:12.5px;color:var(--secondary);padding:10px 4px;}
+
+.main{padding:32px 40px;max-width:900px;}
+.panel{display:none;}
+.panel.active{display:block;}
+.panel-head{margin-bottom:26px;}
+.panel-head h2{font-size:22px;margin-bottom:6px;}
+.panel-head p{font-size:13.5px;color:var(--text-2);}
+
+.lang-tabs{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap;}
+.lang-tab{padding:7px 14px;border-radius:10px;background:var(--glass-bg-strong);border:1px solid var(--glass-border);color:var(--text-1);font-size:13px;font-weight:600;}
+.lang-tab.active{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;border:none;}
+
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:13px;color:var(--text-1);margin-bottom:7px;font-weight:500;}
+.field input[type=text],.field input[type=email],.field input[type=url],.field input[type=number],.field textarea{
+  width:100%;padding:12px 14px;border-radius:11px;background:rgba(255,255,255,0.05);border:1px solid var(--glass-border);color:var(--text-0);font-size:14px;
+}
+.field textarea{min-height:90px;resize:vertical;}
+.field input[type=color]{width:56px;height:36px;border-radius:8px;border:1px solid var(--glass-border);background:none;padding:2px;}
+.field-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
+.hint{font-size:12px;color:var(--text-2);margin-top:6px;}
+
+.item-card{padding:18px;margin-bottom:14px;position:relative;}
+.item-card .remove-btn{position:absolute;top:14px;right:14px;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.35);color:#f87171;width:30px;height:30px;border-radius:9px;font-size:14px;}
+.add-item-btn{margin-top:6px;}
+
+.img-upload{display:flex;align-items:center;gap:14px;}
+.img-preview{width:64px;height:64px;border-radius:12px;background:rgba(255,255,255,0.05);border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;}
+.img-preview img{width:100%;height:100%;object-fit:cover;}
+
+.save-bar{display:flex;gap:12px;margin-top:28px;align-items:center;}
+.toast{position:fixed;bottom:26px;right:26px;padding:14px 22px;border-radius:14px;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.4);color:#34d399;font-size:14px;font-weight:600;opacity:0;transform:translateY(10px);transition:all .3s var(--ease);pointer-events:none;z-index:999;}
+.toast.show{opacity:1;transform:translateY(0);}
+
+.menu-toggle-admin{display:none;}
+@media (max-width:860px){
+  .admin-shell{grid-template-columns:1fr;}
+  .sidebar{position:fixed;left:0;top:0;height:100vh;width:250px;z-index:200;transform:translateX(-100%);transition:transform .3s var(--ease);background:var(--bg-1);}
+  .sidebar.open{transform:translateX(0);}
+  .main{padding:22px 18px;}
+  .menu-toggle-admin{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:var(--glass-bg-strong);border:1px solid var(--glass-border);color:var(--text-0);position:fixed;top:16px;left:16px;z-index:210;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-card glass">
+    <h1>Admin Panel</h1>
+    <p>creativewithshahin, sign in to manage your site</p>
+    <div class="login-error" id="loginError">Incorrect password. Try again.</div>
+    <input type="password" id="passwordInput" placeholder="Enter admin password" autocomplete="current-password">
+    <button class="btn" id="loginBtn">Sign In</button>
+    <div class="login-note">Default password is <strong>shahin123</strong>. Change it from the Security tab after logging in. This is a simple, client side lock, it keeps casual visitors out but is not bank level security. Do not rely on it to protect sensitive data.</div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <button class="menu-toggle-admin" id="sidebarToggle">☰</button>
+  <div class="admin-shell">
+    <aside class="sidebar glass" id="sidebar" style="border-radius:0;">
+      <div class="sidebar-brand"><div class="mark">CS</div><span>Admin Panel</span></div>
+      <button class="tab-btn active" data-tab="hero">Hero Section</button>
+      <button class="tab-btn" data-tab="about">About Section</button>
+      <button class="tab-btn" data-tab="services">Services</button>
+      <button class="tab-btn" data-tab="skills">Skills</button>
+      <button class="tab-btn" data-tab="projects">Projects</button>
+      <button class="tab-btn" data-tab="certificates">Certificates</button>
+      <button class="tab-btn" data-tab="blog">Blog</button>
+      <button class="tab-btn" data-tab="gallery">Gallery Images</button>
+      <button class="tab-btn" data-tab="contact">Contact Info</button>
+      <button class="tab-btn" data-tab="social">Social Media Links</button>
+      <button class="tab-btn" data-tab="nav">Navigation Menu</button>
+      <button class="tab-btn" data-tab="branding">Logo, Favicon &amp; Colors</button>
+      <button class="tab-btn" data-tab="seo">SEO</button>
+      <button class="tab-btn" data-tab="security">Security &amp; Backup</button>
+      <div class="sidebar-foot">
+        <a class="view-site-link" href="index.html" target="_blank">&#8599; View Live Site</a>
+        <button class="tab-btn" id="logoutBtn" style="color:#f87171;">Log Out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- HERO -->
+      <section class="panel active" data-panel="hero">
+        <div class="panel-head"><h2>Hero Section</h2><p>The name, tagline and buttons visitors see first.</p></div>
+        <div class="lang-tabs" data-lang-tabs="hero"></div>
+        <div id="heroFields"></div>
+        <div class="save-bar"><button class="btn btn-sm" data-save="hero">Save Hero Section</button></div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="panel" data-panel="about">
+        <div class="panel-head"><h2>About Section</h2><p>Your bio, mission and vision text.</p></div>
+        <div class="lang-tabs" data-lang-tabs="about"></div>
+        <div id="aboutFields"></div>
+        <div class="save-bar"><button class="btn btn-sm" data-save="about">Save About Section</button></div>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="panel" data-panel="services">
+        <div class="panel-head"><h2>Services</h2><p>The service cards shown in the Services section.</p></div>
+        <div class="lang-tabs" data-lang-tabs="services"></div>
+        <div id="servicesFields"></div>
+        <button class="btn btn-ghost btn-sm add-item-btn" data-add="services">+ Add Service</button>
+        <div class="save-bar"><button class="btn btn-sm" data-save="services">Save Services</button></div>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="panel" data-panel="skills">
+        <div class="panel-head"><h2>Skills</h2><p>Skill name and proficiency percentage.</p></div>
+        <div class="lang-tabs" data-lang-tabs="skills"></div>
+        <div id="skillsFields"></div>
+        <button class="btn btn-ghost btn-sm add-item-btn" data-add="skills">+ Add Skill</button>
+        <div class="save-bar"><button class="btn btn-sm" data-save="skills">Save Skills</button></div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="panel" data-panel="projects">
+        <div class="panel-head"><h2>Projects</h2><p>The project cards in the Selected Work section.</p></div>
+        <div class="lang-tabs" data-lang-tabs="projects"></div>
+        <div id="projectsFields"></div>
+        <button class="btn btn-ghost btn-sm add-item-btn" data-add="projects">+ Add Project</button>
+        <div class="save-bar"><button class="btn btn-sm" data-save="projects">Save Projects</button></div>
+      </section>
+
+      <!-- CERTIFICATES -->
+      <section class="panel" data-panel="certificates">
+        <div class="panel-head"><h2>Certificates</h2><p>Certifications and education credentials.</p></div>
+        <div class="lang-tabs" data-lang-tabs="certificates"></div>
+        <div id="certificatesFields"></div>
+        <button class="btn btn-ghost btn-sm add-item-btn" data-add="certificates">+ Add Certificate</button>
+        <div class="save-bar"><button class="btn btn-sm" data-save="certificates">Save Certificates</button></div>
+      </section>
+
+      <!-- BLOG -->
+      <section class="panel" data-panel="blog">
+        <div class="panel-head"><h2>Blog</h2><p>Blog post preview cards.</p></div>
+        <div class="lang-tabs" data-lang-tabs="blog"></div>
+        <div id="blogFields"></div>
+        <button class="btn btn-ghost btn-sm add-item-btn" data-add="blog">+ Add Blog Post</button>
+        <div class="save-bar"><button class="btn btn-sm" data-save="blog">Save Blog</button></div>
+      </section>
+
+      <!-- GALLERY -->
+      <section class="panel" data-panel="gallery">
+        <div class="panel-head"><h2>Gallery Images</h2><p>The 4 photos shown in the Hero section grid, on the right side.</p></div>
+        <div id="galleryFields"></div>
+        <div class="save-bar"><button class="btn btn-sm" data-save="gallery">Save Gallery Images</button></div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="panel" data-panel="contact">
+        <div class="panel-head"><h2>Contact Information</h2><p>Email and phone shown across the site. Address text can be translated per language below.</p></div>
+        <div class="field"><label>Email</label><input type="email" id="c_email"></div>
+        <div class="field"><label>Phone / WhatsApp number (shown as text)</label><input type="text" id="c_phone"></div>
+        <div class="lang-tabs" data-lang-tabs="contact"></div>
+        <div id="contactFields"></div>
+        <div class="save-bar"><button class="btn btn-sm" data-save="contact">Save Contact Info</button></div>
+      </section>
+
+      <!-- SOCIAL -->
+      <section class="panel" data-panel="social">
+        <div class="panel-head"><h2>Social Media Links</h2><p>These update the icons in both the Contact section and the Footer.</p></div>
+        <div id="socialFields"></div>
+        <div class="save-bar"><button class="btn btn-sm" data-save="social">Save Social Links</button></div>
+      </section>
+
+      <!-- NAV -->
+      <section class="panel" data-panel="nav">
+        <div class="panel-head"><h2>Navigation Menu</h2><p>The labels shown in the top menu, per language.</p></div>
+        <div class="lang-tabs" data-lang-tabs="nav"></div>
+        <div id="navFields"></div>
+        <div class="save-bar"><button class="btn btn-sm" data-save="nav">Save Navigation</button></div>
+      </section>
+
+      <!-- BRANDING -->
+      <section class="panel" data-panel="branding">
+        <div class="panel-head"><h2>Logo, Favicon &amp; Brand Colors</h2><p>Visual identity used across the whole site.</p></div>
+        <div class="field"><label>Logo text (used if no logo image is set)</label><input type="text" id="b_logoText" maxlength="4"></div>
+        <div class="field">
+          <label>Logo image (optional, replaces the text badge)</label>
+          <div class="img-upload"><div class="img-preview" id="b_logoPreview"></div><input type="file" id="b_logoFile" accept="image/*"></div>
+        </div>
+        <div class="field">
+          <label>Favicon (small icon shown in the browser tab)</label>
+          <div class="img-upload"><div class="img-preview" id="b_faviconPreview"></div><input type="file" id="b_faviconFile" accept="image/*"></div>
+        </div>
+        <div class="field">
+          <label>Brand colors</label>
+          <div class="field-row" id="colorFields"></div>
+        </div>
+        <div class="save-bar"><button class="btn btn-sm" data-save="branding">Save Branding</button></div>
+      </section>
+
+      <!-- SEO -->
+      <section class="panel" data-panel="seo">
+        <div class="panel-head"><h2>SEO</h2><p>Shown to search engines and social previews.</p></div>
+        <div class="field"><label>Page Title</label><input type="text" id="seo_title"></div>
+        <div class="field"><label>Meta Description</label><textarea id="seo_desc"></textarea></div>
+        <div class="save-bar"><button class="btn btn-sm" data-save="seo">Save SEO</button></div>
+      </section>
+
+      <!-- SECURITY -->
+      <section class="panel" data-panel="security">
+        <div class="panel-head"><h2>Security &amp; Backup</h2><p>Change your admin password and back up your data.</p></div>
+        <div class="field"><label>New admin password</label><input type="text" id="sec_password" placeholder="Leave blank to keep current password"></div>
+        <div class="save-bar"><button class="btn btn-sm" data-save="security">Update Password</button></div>
+        <hr style="border:none;border-top:1px solid var(--glass-border);margin:28px 0;">
+        <div class="panel-head"><h2 style="font-size:17px;">Backup</h2><p>Export saves everything as a JSON file. Import restores it, on this browser or any other.</p></div>
+        <div class="save-bar">
+          <button class="btn btn-ghost btn-sm" id="exportBtn">Export JSON</button>
+          <label class="btn btn-ghost btn-sm" style="cursor:pointer;">Import JSON<input type="file" id="importFile" accept=".json" style="display:none;"></label>
+          <button class="btn btn-danger btn-sm" id="resetBtn">Reset Everything to Defaults</button>
+        </div>
+        <p class="hint" style="margin-top:14px;">Remember, this data lives in this browser only. Exporting regularly, or sending the exported file to your developer, is the only way to make changes permanent for every visitor.</p>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast">Saved</div>
+
+<script src="translations.js"></script>
+<script src="content.js"></script>
+<script src="site-data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
