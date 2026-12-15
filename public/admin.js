@@ -210,10 +210,6 @@ const ABOUT_FIELDS = [
   {key:"about_eyebrow", label:"Eyebrow tag"},
   {key:"about_title", label:"Section title"},
   {key:"about_text", label:"Bio paragraph", textarea:true},
-  {key:"mission_title", label:"Mission title"},
-  {key:"mission_text", label:"Mission text", textarea:true},
-  {key:"vision_title", label:"Vision title"},
-  {key:"vision_text", label:"Vision text", textarea:true}
 ];
 function loadAbout(lang){ renderKeyValueForm("aboutFields", ABOUT_FIELDS, translations[lang]); }
 
@@ -222,13 +218,12 @@ const NAV_FIELDS = [
   {key:"nav_home", label:"Home"},
   {key:"nav_about", label:"About"},
   {key:"nav_services", label:"Services"},
-  {key:"nav_projects", label:"Projects"},
-  {key:"nav_blog", label:"Blog"},
+  {key:"nav_projects", label:"Work"},
   {key:"nav_contact", label:"Contact"}
 ];
 function loadNav(lang){ renderKeyValueForm("navFields", NAV_FIELDS, translations[lang]); }
 
-// ---------------- GENERIC ARRAY EDITOR (Services / Skills / Projects / Certificates / Blog) ----------------
+// ---------------- GENERIC ARRAY EDITOR (Services / Skills / Selected Work) ----------------
 const ARRAY_SCHEMAS = {
   services: {panel:"services", containerId:"servicesFields", path:"services",
     fields:[
@@ -253,20 +248,6 @@ const ARRAY_SCHEMAS = {
       {key:"desc", label:"Description", textarea:true}
     ],
     newItem:()=>({icon:"trend", tag:"", title:"New Project", desc:""})
-  },
-  certificates: {panel:"certificates", containerId:"certificatesFields", path:"certs",
-    fields:[
-      {key:"title", label:"Title"},
-      {key:"desc", label:"Description", textarea:true}
-    ],
-    newItem:()=>({title:"New Certificate", desc:""})
-  },
-  blog: {panel:"blog", containerId:"blogFields", path:"blog",
-    fields:[
-      {key:"title", label:"Title"},
-      {key:"desc", label:"Description", textarea:true}
-    ],
-    newItem:()=>({title:"New Post", desc:""})
   }
 };
 
