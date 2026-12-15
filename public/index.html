@@ -89,6 +89,7 @@ a{color:inherit;text-decoration:none}
 .cta:hover{transform:translateY(-1px)}
 .burger{display:none}
 /* ---------- panels ---------- */
+section[id]{scroll-margin-top:86px}
 .panel{margin-top:14px;border-radius:20px;background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(18px) saturate(1.45);-webkit-backdrop-filter:blur(18px) saturate(1.45);padding:24px 32px}
 .eyebrow{font-size:8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
 h2{font-size:17px;font-weight:650;letter-spacing:-.015em;margin-top:5px}
@@ -211,7 +212,8 @@ footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 8px 
 footer .logo{width:22px;height:22px;border-radius:7px;font-size:8.5px}
 footer .sp{margin-inline-start:auto}
 /* reveal */
-.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;animation:rvFallback .6s ease 2.8s forwards}
+@keyframes rvFallback{to{opacity:1;transform:none}}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 /* ---------- mobile ---------- */
@@ -452,11 +454,11 @@ var ARR='<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 var LANGS=["bn","en","hi","ar","es"], lang="bn";
 var REF={
- bn:{process:"প্রসেস",testimonials:"মতামত",creatingFor:"যাদের জন্য তৈরি করি",whatIDo:"আমি যা করি",servicesOffer:"আমার সার্ভিসসমূহ",toolsSkills:"টুলস ও দক্ষতা",technologies:"আমি যেসব টেকনোলজি ব্যবহার করি",featured:"নির্বাচিত প্রজেক্ট",selectedWork:"নির্বাচিত কাজ",viewAll:"সব প্রজেক্ট দেখুন",myProcess:"আমার প্রসেস",designProcess:"আমি যে প্রসেস অনুসরণ করি",testimonialsEyebrow:"মতামত",whatClientsSay:"ক্লায়েন্টরা যা বলেন",letsConnect:"যোগাযোগ করুন",yourProject:"আপনার প্রজেক্ট"},
+ bn:{process:"প্রসেস",testimonials:"মতামত",creatingFor:"যাদের জন্য তৈরি করি",whatIDo:"আমি যা করি",servicesOffer:"আমার সার্ভিসসমূহ",toolsSkills:"টুলস ও দক্ষতা",technologies:"আমি যেসব টেকনোলজি ব্যবহার করি",featured:"নির্বাচিত প্রজেক্ট",selectedWork:"নির্বাচিত কাজ",viewAll:"সব প্রজেক্ট দেখুন",myProcess:"আমার প্রসেস",designProcess:"আমি যে প্রসেস অনুসরণ করি",testimonialsEyebrow:"মতামত",whatClientsSay:"ক্লায়েন্টরা যা বলেন",letsConnect:"যোগাযোগ করুন",yourProject:"আপনার প্রজেক্ট",blog:"ব্লগ",blogEyebrow:"ব্লগ",latestBlog:"সর্বশেষ ব্লগ",readMore:"আরো পড়ুন"},
  en:{process:"Process",testimonials:"Testimonials",creatingFor:"Creating for",whatIDo:"WHAT I DO",servicesOffer:"Services I Offer",toolsSkills:"TOOLS & SKILLS",technologies:"Technologies I Use",featured:"FEATURED PROJECTS",selectedWork:"Selected Work",viewAll:"View All Projects",myProcess:"MY PROCESS",designProcess:"Design Process I Follow",testimonialsEyebrow:"TESTIMONIALS",whatClientsSay:"What Clients Say",letsConnect:"LET'S CONNECT",yourProject:"Your Project",blog:"Blog",blogEyebrow:"BLOG",latestBlog:"Latest Blog",readMore:"Read More"},
- hi:{process:"प्रक्रिया",testimonials:"प्रशंसापत्र",creatingFor:"इनके लिए बनाता हूं",whatIDo:"मैं क्या करता हूं",servicesOffer:"मेरी सेवाएं",toolsSkills:"टूल्स और कौशल",technologies:"मैं जिन तकनीकों का उपयोग करता हूं",featured:"चुनिंदा प्रोजेक्ट्स",selectedWork:"चुनिंदा काम",viewAll:"सभी प्रोजेक्ट्स देखें",myProcess:"मेरी प्रक्रिया",designProcess:"मैं जिस प्रक्रिया का पालन करता हूं",testimonialsEyebrow:"प्रशंसापत्र",whatClientsSay:"क्लाइंट क्या कहते हैं",letsConnect:"जुड़ें",yourProject:"आपका प्रोजेक्ट"},
- ar:{process:"العملية",testimonials:"الشهادات",creatingFor:"أصنع من أجل",whatIDo:"ماذا أقدم",servicesOffer:"الخدمات التي أقدمها",toolsSkills:"الأدوات والمهارات",technologies:"التقنيات التي أستخدمها",featured:"مشاريع مميزة",selectedWork:"أعمال مختارة",viewAll:"عرض كل المشاريع",myProcess:"عمليتي",designProcess:"عملية التصميم التي أتبعها",testimonialsEyebrow:"الشهادات",whatClientsSay:"ماذا يقول العملاء",letsConnect:"لنتواصل",yourProject:"مشروعك"},
- es:{process:"Proceso",testimonials:"Testimonios",creatingFor:"Creando para",whatIDo:"LO QUE HAGO",servicesOffer:"Servicios que ofrezco",toolsSkills:"HERRAMIENTAS Y HABILIDADES",technologies:"Tecnologías que uso",featured:"PROYECTOS DESTACADOS",selectedWork:"Trabajos seleccionados",viewAll:"Ver todos los proyectos",myProcess:"MI PROCESO",designProcess:"Proceso de diseño que sigo",testimonialsEyebrow:"TESTIMONIOS",whatClientsSay:"Lo que dicen los clientes",letsConnect:"CONECTEMOS",yourProject:"Tu proyecto"}
+ hi:{process:"प्रक्रिया",testimonials:"प्रशंसापत्र",creatingFor:"इनके लिए बनाता हूं",whatIDo:"मैं क्या करता हूं",servicesOffer:"मेरी सेवाएं",toolsSkills:"टूल्स और कौशल",technologies:"मैं जिन तकनीकों का उपयोग करता हूं",featured:"चुनिंदा प्रोजेक्ट्स",selectedWork:"चुनिंदा काम",viewAll:"सभी प्रोजेक्ट्स देखें",myProcess:"मेरी प्रक्रिया",designProcess:"मैं जिस प्रक्रिया का पालन करता हूं",testimonialsEyebrow:"प्रशंसापत्र",whatClientsSay:"क्लाइंट क्या कहते हैं",letsConnect:"जुड़ें",yourProject:"आपका प्रोजेक्ट",blog:"ब्लॉग",blogEyebrow:"ब्लॉग",latestBlog:"नवीनतम ब्लॉग",readMore:"और पढ़ें"},
+ ar:{process:"العملية",testimonials:"الشهادات",creatingFor:"أصنع من أجل",whatIDo:"ماذا أقدم",servicesOffer:"الخدمات التي أقدمها",toolsSkills:"الأدوات والمهارات",technologies:"التقنيات التي أستخدمها",featured:"مشاريع مميزة",selectedWork:"أعمال مختارة",viewAll:"عرض كل المشاريع",myProcess:"عمليتي",designProcess:"عملية التصميم التي أتبعها",testimonialsEyebrow:"الشهادات",whatClientsSay:"ماذا يقول العملاء",letsConnect:"لنتواصل",yourProject:"مشروعك",blog:"المدونة",blogEyebrow:"المدونة",latestBlog:"أحدث المقالات",readMore:"اقرأ المزيد"},
+ es:{process:"Proceso",testimonials:"Testimonios",creatingFor:"Creando para",whatIDo:"LO QUE HAGO",servicesOffer:"Servicios que ofrezco",toolsSkills:"HERRAMIENTAS Y HABILIDADES",technologies:"Tecnologías que uso",featured:"PROYECTOS DESTACADOS",selectedWork:"Trabajos seleccionados",viewAll:"Ver todos los proyectos",myProcess:"MI PROCESO",designProcess:"Proceso de diseño que sigo",testimonialsEyebrow:"TESTIMONIOS",whatClientsSay:"Lo que dicen los clientes",letsConnect:"CONECTEMOS",yourProject:"Tu proyecto",blog:"Blog",blogEyebrow:"BLOG",latestBlog:"Blog reciente",readMore:"Leer más"}
 };
 var TOOLS=[
 ["https://cdn.jsdelivr.net/gh/devicons/devicon/icons/premierepro/premierepro-original.svg","Premiere Pro"],
@@ -517,11 +519,11 @@ function render(){
   }).join("");
 
   document.getElementById("toolsGrid").innerHTML=(custom().tools&&custom().tools.length?custom().tools.map(function(t){return [t.logo,t.name];}):TOOLS).map(function(x){
-    return '<div class="tool"><img class="tlogo" src="'+x[0]+'" alt="'+x[1]+' logo" loading="lazy"><span>'+x[1]+'</span></div>';
+    return '<div class="tool"><img class="tlogo" src="'+esc(x[0])+'" alt="'+esc(x[1])+' logo" loading="lazy" onerror="this.style.display=\'none\'"><span>'+esc(x[1])+'</span></div>';
   }).join("");
 
   document.getElementById("workGrid").innerHTML=c.portfolio.slice(0,3).map(function(p,i){
-    return '<article class="card work"><div class="media has-img"><img src="'+(p.image||(custom().workImages||[])[i]||WORK_IMG[i%WORK_IMG.length])+'" alt="'+esc(p.title)+'" loading="lazy"></div><span class="tag">'+esc(p.tag)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p>'+ARR+'</article>';
+    return '<article class="card work"><div class="media has-img"><img src="'+esc(p.image||(custom().workImages||[])[i]||WORK_IMG[i%WORK_IMG.length])+'" alt="'+esc(p.title)+'" loading="lazy" onerror="this.onerror=null;this.src=\''+WORK_IMG[i%WORK_IMG.length]+'\'"></div><span class="tag">'+esc(p.tag)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p>'+ARR+'</article>';
   }).join("");
 
   document.getElementById("processGrid").innerHTML=(custom().process&&custom().process[lang]?custom().process[lang]:(PROCESS[lang]||PROCESS.en)).map(function(s,i){
@@ -538,14 +540,14 @@ function render(){
   var posts=(custom().blog&&custom().blog.length)?custom().blog:BLOG_DEFAULT;
   document.getElementById("blogGrid").innerHTML=posts.slice(0,6).map(function(b){
     var title=(lang==="bn"&&b.title_bn)?b.title_bn:b.title, desc=(lang==="bn"&&b.desc_bn)?b.desc_bn:b.desc;
-    return '<article class="card work"><div class="media has-img"><img src="'+esc(b.image||WORK_IMG[0])+'" alt="'+esc(title)+'" loading="lazy"></div><span class="tag">'+esc(b.tag||"Blog")+' &middot; '+esc(b.date||"")+'</span><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p><a class="head-link" href="'+esc(b.link||"#")+'" target="_blank" rel="noopener">'+esc(r.readMore||"Read More")+' &#8599;</a></article>';
+    var hasLink=b.link&&b.link!=="#";return '<article class="card work"><div class="media has-img"><img src="'+esc(b.image||WORK_IMG[0])+'" alt="'+esc(title)+'" loading="lazy" onerror="this.onerror=null;this.src=\''+WORK_IMG[0]+'\'"></div><span class="tag">'+esc(b.tag||"Blog")+(b.date?' &middot; '+esc(b.date):'')+'</span><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p>'+(hasLink?'<a class="head-link" href="'+esc(b.link)+'" target="_blank" rel="noopener">'+esc(r.readMore||"Read More")+' &#8599;</a>':'')+'</article>';
   }).join("");
   if(custom().headings&&custom().headings[lang]){var hh=custom().headings[lang];document.querySelectorAll("[data-ref]").forEach(function(el){var k=el.getAttribute("data-ref");if(hh[k])el.textContent=hh[k];});document.querySelectorAll("[data-ref-ph]").forEach(function(el){var k=el.getAttribute("data-ref-ph");if(hh[k])el.placeholder=hh[k];});}
   if(typeof SETTINGS!=="undefined"){
-    if(SETTINGS.seo){if(SETTINGS.seo.title)document.title=SETTINGS.seo.title;var md=document.querySelector('meta[name="description"]');if(md&&SETTINGS.seo.description)md.setAttribute("content",SETTINGS.seo.description);}
+    if(SETTINGS.seo){if(SETTINGS.seo.title)document.title=SETTINGS.seo.title.replace(/Shahin Rahman/g,"ShaHin RaHman");var md=document.querySelector('meta[name="description"]');if(md&&SETTINGS.seo.description)md.setAttribute("content",SETTINGS.seo.description);}
     ["logoMarkNav","logoMarkFooter"].forEach(function(id){var el=document.getElementById(id);if(!el)return;if(SETTINGS.logoImage){el.innerHTML='<img src="'+SETTINGS.logoImage+'" alt="creativewithshahin logo" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">';}else if(SETTINGS.logoText){el.textContent=SETTINGS.logoText;}});
-    if(SETTINGS.favicon){var fl=document.querySelector('link[rel="icon"]');if(fl)fl.href=SETTINGS.favicon;}
-    if(SETTINGS.social){document.querySelectorAll("[data-social]").forEach(function(a){var u=SETTINGS.social[a.getAttribute("data-social")];if(u)a.href=u;});}
+    if(SETTINGS.favicon&&SETTINGS.favicon.length<200000){var fl=document.querySelector('link[rel="icon"]');if(fl)fl.href=SETTINGS.favicon;}
+    if(SETTINGS.social){document.querySelectorAll("[data-social]").forEach(function(a){var u=SETTINGS.social[a.getAttribute("data-social")];if(u){a.href=u;}else{a.removeAttribute("target");a.setAttribute("aria-disabled","true");}});}
     if(SETTINGS.contact){var ce=document.getElementById("contactEmailValue"),cp=document.getElementById("contactPhoneValue");if(ce)ce.textContent=SETTINGS.contact.email||"";if(cp)cp.textContent=SETTINGS.contact.phone||"";}
   }
   requestAnimationFrame(function(){
@@ -573,22 +575,23 @@ links.querySelectorAll("a").forEach(function(a){a.addEventListener("click",funct
 document.getElementById("contactForm").addEventListener("submit",function(e){
   e.preventDefault();
   var f=e.target,t=translations[lang]||translations.bn;
-  var to=(typeof SETTINGS!=="undefined"&&SETTINGS.contact&&SETTINGS.contact.email)||"";
+  var to=(typeof SETTINGS!=="undefined"&&SETTINGS.contact&&SETTINGS.contact.email)||"info.helloshahin@gmail.com";
   var subject=encodeURIComponent(t.contact_title+" - "+f.name.value.trim());
   var body=encodeURIComponent((f.project&&f.project.value.trim()?f.project.value.trim()+"\n\n":"")+f.message.value.trim()+"\n\n"+f.name.value.trim()+" ("+f.email.value.trim()+")");
   window.location.href="mailto:"+to+"?subject="+subject+"&body="+body;
 });
 document.getElementById("year").textContent=new Date().getFullYear();
 
-(async function boot(){
-  try{ await initSiteData(); }catch(e){}
-  render();
+(function boot(){
+  try{ render(); }catch(e){}
+  var revealAll=function(){document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in");});};
   if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});},{threshold:.08});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});},{threshold:0,rootMargin:"0px 0px -4% 0px"});
     document.querySelectorAll(".rv").forEach(function(el){io.observe(el);});
-  }else{
-    document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in");});
-  }
+    setTimeout(revealAll,2500);
+  }else{ revealAll(); }
+  if(location.hash){var tgt=document.querySelector(location.hash); if(tgt){tgt.classList.add("in"); setTimeout(function(){if(tgt.scrollIntoView)tgt.scrollIntoView();},60);}}
+  (async function(){ try{ await initSiteData(); render(); }catch(e){} })();
 })();
 })();
 </script>

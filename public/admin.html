@@ -223,6 +223,7 @@ html[data-theme="dark"] .view-site-link{color:#a5b4fc;}
         <div class="panel-head"><h2>Design Process</h2><p>5 steps shown on the homepage. Edit title and description per language.</p></div>
         <div class="lang-tabs" data-lang-tabs="process"></div>
         <div id="processFields"></div>
+        <button class="btn btn-ghost btn-sm add-item-btn" data-add="process">+ Add Process Step</button>
         <div class="save-bar"><button class="btn btn-sm" data-save="process">Save Process</button></div>
       </section>
       <section class="panel" data-panel="testimonials">
@@ -302,7 +303,7 @@ html[data-theme="dark"] .view-site-link{color:#a5b4fc;}
       <!-- SECURITY -->
       <section class="panel" data-panel="security">
         <div class="panel-head"><h2>Security &amp; Backup</h2><p>Change your admin password and back up your data.</p></div>
-        <div class="field"><label>New admin password</label><input type="text" id="sec_password" placeholder="Leave blank to keep current password"></div>
+        <div class="field"><label>New admin password</label><input type="password" autocomplete="new-password" id="sec_password" placeholder="Leave blank to keep current password"></div>
         <div class="save-bar"><button class="btn btn-sm" data-save="security">Update Password</button></div>
         <hr style="border:none;border-top:1px solid var(--glass-border);margin:28px 0;">
         <div class="panel-head"><h2 style="font-size:17px;">Backup</h2><p>Export saves everything as a JSON file. Import restores it, on this browser or any other.</p></div>

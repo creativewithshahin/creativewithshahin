@@ -10,6 +10,7 @@ let authToken = sessionStorage.getItem("cws_admin_token") || null;
 // site-data.js) for display, and on save we copy the relevant piece into `store` and PUT the
 // whole thing to the server.
 let store = { translations:{}, content:{}, settings:{} };
+let dataLoaded = false;
 
 function showToast(msg, isError){
   const t = document.getElementById("toast");
@@ -64,6 +65,11 @@ function forceReLogin(){
 
 async function saveStore(successMsg){
   try{
+    if(!dataLoaded){
+      const head = await fetch("/api/site-data", {method:"HEAD"});
+      if(!head.ok) throw new Error("Server data could not be loaded, save cancelled to protect existing content.");
+      dataLoaded = true;
+    }
     await apiSend("/api/site-data", "PUT", store);
     showToast(successMsg || "Saved");
   }catch(e){
@@ -117,6 +123,7 @@ async function enterDashboard(){
     settings: overrides.settings || {}
   };
 
+  dataLoaded = Object.keys(store.translations).length>0 || Object.keys(store.content).length>0 || Object.keys(store.settings).length>0;
   renderAllPanels();
 }
 
@@ -498,7 +505,18 @@ const CUSTOM_DEFAULTS={
  workImages:["https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80&auto=format&fit=crop","https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80&auto=format&fit=crop","https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&q=80&auto=format&fit=crop"],
  heroPhoto:""
 };
-function getCustom(){ if(!SETTINGS.custom) SETTINGS.custom=JSON.parse(JSON.stringify(CUSTOM_DEFAULTS)); return SETTINGS.custom; }
+function getCustom(){
+  const d=JSON.parse(JSON.stringify(CUSTOM_DEFAULTS));
+  if(!SETTINGS.custom){ SETTINGS.custom=d; return SETTINGS.custom; }
+  const cu=SETTINGS.custom;
+  cu.process=cu.process||{}; cu.quotes=cu.quotes||{};
+  for(const k of ["en","bn"]){ if(!cu.process[k])cu.process[k]=d.process[k]; if(!cu.quotes[k])cu.quotes[k]=d.quotes[k]; }
+  if(!Array.isArray(cu.blog))cu.blog=d.blog;
+  if(!Array.isArray(cu.tools)||!cu.tools.length)cu.tools=d.tools;
+  if(!Array.isArray(cu.workImages))cu.workImages=d.workImages;
+  if(cu.heroPhoto===undefined)cu.heroPhoto="";
+  return cu;
+}
 function persistCustom(){ store.settings.custom=getCustom(); }
 function pairEditor(containerId, items, labels){
   const c=document.getElementById(containerId); if(!c) return;
@@ -522,10 +540,12 @@ function renderCustomPanels(){
   objEditor("blogFields",cu.blog,BLOG_FIELDS);
   document.getElementById("heroPhotoUrl").value=cu.heroPhoto||"";
   objEditor("toolFields",cu.tools,[{key:"name",label:"Tool name"},{key:"logo",label:"Logo URL"}]);
+  loadHeadings(activeLang.headings||"bn");
 }
-document.querySelector('[data-save="process"]').addEventListener("click",async()=>{const cu=getCustom(); cu.process[activeLang.process]=readPairs("processFields"); persistCustom(); await saveStore("Process saved");});
-document.querySelector('[data-save="testimonials"]').addEventListener("click",async()=>{const cu=getCustom(); cu.quotes[activeLang.testimonials]=readPairs("testimonialFields"); persistCustom(); await saveStore("Testimonials saved");});
-document.querySelector('[data-add="testimonials"]').addEventListener("click",()=>{const cu=getCustom(),lang=activeLang.testimonials; cu.quotes[lang].push(["","","",""]); pairEditor("testimonialFields",cu.quotes[lang],["Quote","Name","Role / Company","Photo URL"]);});
+document.querySelector('[data-save="process"]').addEventListener("click",async()=>{const cu=getCustom(); cu.process[activeLang.process||"bn"]=readPairs("processFields"); persistCustom(); await saveStore("Process saved");});
+document.querySelector('[data-save="testimonials"]').addEventListener("click",async()=>{const cu=getCustom(); cu.quotes[activeLang.testimonials||"bn"]=readPairs("testimonialFields"); persistCustom(); await saveStore("Testimonials saved");});
+document.querySelector('[data-add="testimonials"]').addEventListener("click",()=>{const cu=getCustom(),lang=activeLang.testimonials; cu.quotes[lang]=cu.quotes[lang]||JSON.parse(JSON.stringify(CUSTOM_DEFAULTS.quotes.en)); cu.quotes[lang].push(["","","",""]); pairEditor("testimonialFields",cu.quotes[lang],["Quote","Name","Role / Company","Photo URL"]);});
+document.querySelector('[data-add="process"]').addEventListener("click",()=>{const cu=getCustom(),lang=activeLang.process; cu.process[lang]=cu.process[lang]||JSON.parse(JSON.stringify(CUSTOM_DEFAULTS.process.en)); cu.process[lang].push(["New step",""]); pairEditor("processFields",cu.process[lang],["Step title","Description"]);});
 document.querySelector('[data-save="blog"]').addEventListener("click",async()=>{const cu=getCustom(); cu.blog=readObjs("blogFields"); persistCustom(); await saveStore("Blog saved");});
 document.querySelector('[data-add="blog"]').addEventListener("click",()=>{const cu=getCustom(); cu.blog.unshift({tag:"Blog",date:new Date().toISOString().slice(0,10),title:"New post",title_bn:"",desc:"",desc_bn:"",image:"",link:"#"}); objEditor("blogFields",cu.blog,BLOG_FIELDS);});
 document.querySelector('[data-add="tools"]').addEventListener("click",()=>{const cu=getCustom(); cu.tools.push({name:"New Tool",logo:""}); objEditor("toolFields",cu.tools,[{key:"name",label:"Tool name"},{key:"logo",label:"Logo URL"}]);});
