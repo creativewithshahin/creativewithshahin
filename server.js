@@ -20,8 +20,11 @@ const { MongoClient } = require("mongodb");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const JWT_SECRET = process.env.JWT_SECRET || "please-change-this-secret-in-your-env-file";
-const DEFAULT_ADMIN_PASSWORD = process.env.ADMIN_DEFAULT_PASSWORD || "shahin123";
+const JWT_SECRET = process.env.JWT_SECRET || require("crypto").randomBytes(32).toString("hex");
+if(!process.env.JWT_SECRET){
+  console.warn("JWT_SECRET is not set; using a temporary random secret. Admin sessions will reset on restart. Set JWT_SECRET in your environment for stable sessions.");
+}
+const DEFAULT_ADMIN_PASSWORD = process.env.ADMIN_DEFAULT_PASSWORD;
 const MONGODB_URI = process.env.MONGODB_URI;
 
 if(!MONGODB_URI){
@@ -84,8 +87,11 @@ async function start(){
   const authCol = db.collection("auth");
   const existingAuth = await authCol.findOne({ _id: "admin" });
   if(!existingAuth){
+    if(!DEFAULT_ADMIN_PASSWORD){
+      throw new Error("ADMIN_DEFAULT_PASSWORD is not set and no admin account exists yet. Set it in your environment for first-time setup, then log in and change it.");
+    }
     await authCol.insertOne({ _id: "admin", passwordHash: bcrypt.hashSync(DEFAULT_ADMIN_PASSWORD, 10) });
-    console.log(`Created the admin account with the password from ADMIN_DEFAULT_PASSWORD (or "shahin123" if that was not set). Change it from the Security tab after logging in.`);
+    console.log("Created the admin account from ADMIN_DEFAULT_PASSWORD. Change it from the Security tab after logging in.");
   }
 
   app.listen(PORT, ()=>{

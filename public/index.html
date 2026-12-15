@@ -341,13 +341,30 @@ footer{padding:50px 24px 30px;border-top:1px solid var(--glass-border-soft);marg
   .contact-grid{grid-template-columns:1fr;}
 }
 @media (max-width:760px){
+  .navbar{top:10px;width:calc(100% - 20px);padding:10px 10px 10px 14px;border-radius:16px;gap:8px;}
+  .brand{font-size:15px;gap:8px;min-width:0;}
+  .brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .brand-mark{width:30px;height:30px;font-size:13px;flex-shrink:0;}
   .nav-links{display:none;}
-  .menu-toggle{display:flex;}
+  .nav-right{gap:6px;flex-shrink:0;}
+  .navbar .cta-btn{display:none;}
+  .lang-btn{padding:8px 10px;}
+  #langBtnLabel{display:none;}
+  .menu-toggle{display:flex;width:40px;height:40px;flex-shrink:0;}
   section{padding:90px 20px;}
+  .hero{padding-top:110px;}
+  .hero-actions .cta-btn{flex:1;justify-content:center;white-space:nowrap;}
   .services-grid{grid-template-columns:1fr;}
   .portfolio-grid{grid-template-columns:1fr;}
-  .social-grid{grid-template-columns:repeat(4,1fr);}
+  .mv-grid{grid-template-columns:1fr;}
+  .social-grid{grid-template-columns:repeat(5,1fr);}
   .hero-stats{gap:24px;}
+  .footer-inner{flex-direction:column;align-items:flex-start;}
+}
+@media (max-width:400px){
+  .brand{font-size:13.5px;}
+  .hero h1{font-size:36px;}
+  .hero-stats{gap:18px;}
 }
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
@@ -379,7 +396,6 @@ footer{padding:50px 24px 30px;border-top:1px solid var(--glass-border-soft);marg
     <a href="#about" data-i18n="nav_about">About</a>
     <a href="#services" data-i18n="nav_services">Services</a>
     <a href="#portfolio" data-i18n="nav_projects">Projects</a>
-    <a href="#blog" data-i18n="nav_blog">Blog</a>
     <a href="#contact" data-i18n="nav_contact">Contact</a>
   </div>
   <div class="nav-right">
@@ -411,7 +427,6 @@ footer{padding:50px 24px 30px;border-top:1px solid var(--glass-border-soft);marg
   <a href="#about" data-i18n="nav_about">About</a>
   <a href="#services" data-i18n="nav_services">Services</a>
   <a href="#portfolio" data-i18n="nav_projects">Projects</a>
-  <a href="#blog" data-i18n="nav_blog">Blog</a>
   <a href="#contact" data-i18n="nav_contact">Contact</a>
 </div>
 
@@ -496,28 +511,8 @@ footer{padding:50px 24px 30px;border-top:1px solid var(--glass-border-soft);marg
   <div class="section-head reveal">
     <div class="eyebrow" data-i18n="portfolio_eyebrow">Work</div>
     <h2 data-i18n="portfolio_title">নির্বাচিত কাজ</h2>
-    <p data-i18n="portfolio_subtitle">কিছু প্রতিনিধিত্বমূলক প্রজেক্ট কনসেপ্ট</p>
   </div>
   <div class="portfolio-grid" id="portfolioGrid"></div>
-</section>
-
-<!-- CERTIFICATES -->
-<section id="certificates">
-  <div class="section-head reveal">
-    <div class="eyebrow" data-i18n="certs_eyebrow">Credentials</div>
-    <h2 data-i18n="certs_title">সার্টিফিকেট ও শিক্ষা</h2>
-  </div>
-  <div class="cert-grid" id="certGrid"></div>
-</section>
-
-<!-- BLOG -->
-<section id="blog">
-  <div class="section-head reveal">
-    <div class="eyebrow" data-i18n="blog_eyebrow">Blog</div>
-    <h2 data-i18n="blog_title">ব্লগ</h2>
-    <p data-i18n="blog_subtitle">টেক আপডেট ও ইনসাইট</p>
-  </div>
-  <div class="blog-grid" id="blogGrid"></div>
 </section>
 
 <!-- CONTACT -->

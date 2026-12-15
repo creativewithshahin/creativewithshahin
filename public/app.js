@@ -72,7 +72,7 @@ function renderDynamicContent(lang){
 
   // certificates
   const certGrid = document.getElementById("certGrid");
-  certGrid.innerHTML = data.certs.map(c => `
+  if(certGrid) certGrid.innerHTML = data.certs.map(c => `
     <div class="cert-card glass reveal in">
       <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 15l-5.5 3 1-6L3 8l6-.5L12 2l3 5.5 6 .5-4.5 4 1 6z"/></svg></div>
       <div><h3>${c.title}</h3><p>${c.desc}</p></div>
@@ -81,7 +81,7 @@ function renderDynamicContent(lang){
   // blog
   const blogGrid = document.getElementById("blogGrid");
   const soonLabel = translations[lang].blog_soon;
-  blogGrid.innerHTML = data.blog.map(b => `
+  if(blogGrid) blogGrid.innerHTML = data.blog.map(b => `
     <div class="blog-card glass reveal in">
       <span class="blog-soon">${soonLabel}</span>
       <h3>${b.title}</h3>
