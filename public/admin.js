@@ -245,7 +245,8 @@ const ARRAY_SCHEMAS = {
       {key:"icon", label:"Icon", select:ICON_OPTIONS},
       {key:"tag", label:"Tag / category"},
       {key:"title", label:"Title"},
-      {key:"desc", label:"Description", textarea:true}
+      {key:"desc", label:"Description", textarea:true},
+      {key:"image", label:"Image URL"}
     ],
     newItem:()=>({icon:"trend", tag:"", title:"New Project", desc:""})
   }
@@ -370,6 +371,7 @@ function renderAllPanels(){
 
   document.getElementById("seo_title").value = SETTINGS.seo.title;
   document.getElementById("seo_desc").value = SETTINGS.seo.description;
+  renderCustomPanels();
 }
 
 // ---------------- SAVE BUTTONS ----------------
@@ -504,5 +506,56 @@ document.getElementById("resetBtn").addEventListener("click", async ()=>{
     if(e.message !== "Session expired") showToast("Could not reset: " + e.message, true);
   }
 });
+
+
+// ---------------- CUSTOM: PROCESS / TESTIMONIALS / BLOG / PHOTOS & TOOLS ----------------
+const CUSTOM_DEFAULTS={
+ process:{en:[["Discover","Understanding your brand, audience and goals before anything is made."],["Strategy","Planning content, ads and design direction with clear targets."],["Create","Designing visuals and editing videos that stop the scroll."],["Launch","Publishing, boosting and setting up campaigns the right way."],["Grow","Checking results, improving what works and scaling up."]],
+ bn:[["বোঝা","কাজ শুরুর আগে আপনার ব্র্যান্ড, অডিয়েন্স আর লক্ষ্য বুঝে নিই।"],["পরিকল্পনা","কনটেন্ট, বিজ্ঞাপন আর ডিজাইনের দিক ঠিক করি স্পষ্ট লক্ষ্য নিয়ে।"],["তৈরি","স্ক্রল থামিয়ে দেওয়ার মতো ভিজ্যুয়াল ডিজাইন আর ভিডিও এডিট করি।"],["প্রকাশ","সঠিকভাবে পোস্ট, বুস্ট আর ক্যাম্পেইন সেটআপ করি।"],["বৃদ্ধি","ফলাফল দেখে ভালোটা আরো ভালো করে স্কেল করি।"]]},
+ quotes:{en:[["ShaHin RaHman understood our brand quickly. The designs and ads brought real customers, not just likes.","Client","E-commerce Brand",""],["Fast delivery and premium quality. Our reels started getting far more reach after his edits.","Client","Content Creator",""],["Clean design, honest communication and work delivered on time. Highly recommended.","Client","Small Business Owner",""]],
+ bn:[["ShaHin RaHman আমাদের ব্র্যান্ড দ্রুত বুঝে নিয়েছেন।","ক্লায়েন্ট","ই-কমার্স ব্র্যান্ড",""],["দ্রুত ডেলিভারি আর প্রিমিয়াম কোয়ালিটি।","ক্লায়েন্ট","কনটেন্ট ক্রিয়েটর",""],["পরিষ্কার ডিজাইন, সৎ যোগাযোগ আর সময়মতো কাজ।","ক্লায়েন্ট","ছোট ব্যবসার মালিক",""]]},
+ blog:[
+  {tag:"Tech Tips",date:"2026-12-15",title:"Google storage full? Free up space without paying",title_bn:"Google storage ভরে গেছে? টাকা না দিয়ে জায়গা খালি করুন",desc:"Simple steps to clean Drive, Gmail and Photos.",desc_bn:"Drive, Gmail আর Photos পরিষ্কার করার সহজ উপায়।",image:"https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&q=80&auto=format&fit=crop",link:"#"},
+  {tag:"Facebook",date:"2026-12-14",title:"Check if someone is logged into your Facebook",title_bn:"Facebook-এ কেউ login করেছে কিনা দেখুন",desc:"See every logged-in device and log out unknown ones.",desc_bn:"সব logged-in device দেখুন, অচেনাগুলো logout করুন।",image:"https://images.unsplash.com/photo-1611926653458-09294b3142bf?w=800&q=80&auto=format&fit=crop",link:"#"},
+  {tag:"AI Tools",date:"2026-12-13",title:"Copy text from any photo with Google Lens",title_bn:"ছবি থেকে লেখা copy করুন Google Lens দিয়ে",desc:"Turn photos into editable text in seconds.",desc_bn:"ছবির লেখা সেকেন্ডে editable text বানান।",image:"https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80&auto=format&fit=crop",link:"#"}],
+ tools:[["Premiere Pro","https://cdn.jsdelivr.net/gh/devicons/devicon/icons/premierepro/premierepro-original.svg"],["After Effects","https://cdn.jsdelivr.net/gh/devicons/devicon/icons/aftereffects/aftereffects-original.svg"],["Photoshop","https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-original.svg"],["Illustrator","https://cdn.jsdelivr.net/gh/devicons/devicon/icons/illustrator/illustrator-plain.svg"],["Figma","https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg"],["Meta Business","https://cdn.simpleicons.org/meta/1877F2"],["Google Ads","https://cdn.simpleicons.org/googleads/4285F4"],["Gemini AI","https://cdn.simpleicons.org/googlegemini/8E75B2"]].map(x=>({name:x[0],logo:x[1]})),
+ workImages:["https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80&auto=format&fit=crop","https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80&auto=format&fit=crop","https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&q=80&auto=format&fit=crop"],
+ heroPhoto:""
+};
+function getCustom(){ if(!SETTINGS.custom) SETTINGS.custom=JSON.parse(JSON.stringify(CUSTOM_DEFAULTS)); return SETTINGS.custom; }
+function persistCustom(){ store.settings.custom=getCustom(); }
+function pairEditor(containerId, items, labels){
+  const c=document.getElementById(containerId); if(!c) return;
+  c.innerHTML=items.map((it,idx)=>`<div class="item-card glass" data-idx="${idx}"><button type="button" class="remove-btn" data-remove="${idx}">&times;</button>${labels.map((lab,i)=>`<div class="field"><label>${lab}</label>${i===0&&labels.length>2?`<textarea data-f="${i}">${escapeHtml(it[i]||"")}</textarea>`:`<input type="text" data-f="${i}" value="${escapeAttr(it[i]||"")}">`}</div>`).join("")}</div>`).join("");
+  c.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{items.splice(+b.dataset.remove,1); pairEditor(containerId,items,labels);}));
+}
+function readPairs(containerId){ return [...document.querySelectorAll("#"+containerId+" .item-card")].map(card=>[...card.querySelectorAll("[data-f]")].sort((a,b)=>a.dataset.f-b.dataset.f).map(el=>el.value)); }
+function objEditor(containerId, items, fields){
+  const c=document.getElementById(containerId); if(!c) return;
+  c.innerHTML=items.map((it,idx)=>`<div class="item-card glass" data-idx="${idx}"><button type="button" class="remove-btn" data-remove="${idx}">&times;</button>${fields.map(f=>`<div class="field"><label>${f.label}</label>${f.textarea?`<textarea data-f="${f.key}">${escapeHtml(it[f.key]||"")}</textarea>`:`<input type="text" data-f="${f.key}" value="${escapeAttr(it[f.key]||"")}">`}</div>`).join("")}</div>`).join("");
+  c.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{items.splice(+b.dataset.remove,1); objEditor(containerId,items,fields);}));
+}
+function readObjs(containerId){ return [...document.querySelectorAll("#"+containerId+" .item-card")].map(card=>{const o={}; card.querySelectorAll("[data-f]").forEach(el=>o[el.dataset.f]=el.value); return o;}); }
+const BLOG_FIELDS=[{key:"title",label:"Title (English)"},{key:"title_bn",label:"Title (Bangla)"},{key:"desc",label:"Description (English)",textarea:true},{key:"desc_bn",label:"Description (Bangla)",textarea:true},{key:"tag",label:"Tag"},{key:"date",label:"Date"},{key:"image",label:"Image URL"},{key:"link",label:"Link URL"}];
+function renderCustomPanels(){
+  const cu=getCustom();
+  buildLangTabs("process",lang=>pairEditor("processFields",cu.process[lang]||(cu.process[lang]=JSON.parse(JSON.stringify(CUSTOM_DEFAULTS.process.en))),["Step title","Description"]));
+  pairEditor("processFields",cu.process[activeLang.process]||cu.process.en,["Step title","Description"]);
+  buildLangTabs("testimonials",lang=>pairEditor("testimonialFields",cu.quotes[lang]||(cu.quotes[lang]=JSON.parse(JSON.stringify(CUSTOM_DEFAULTS.quotes.en))),["Quote","Name","Role / Company","Photo URL"]));
+  pairEditor("testimonialFields",cu.quotes[activeLang.testimonials]||cu.quotes.en,["Quote","Name","Role / Company","Photo URL"]);
+  objEditor("blogFields",cu.blog,BLOG_FIELDS);
+  document.getElementById("heroPhotoUrl").value=cu.heroPhoto||"";
+  document.getElementById("workImageFields").innerHTML=[0,1,2].map(i=>`<div class="field"><label>Selected Work image ${i+1} URL</label><input type="text" data-work-img="${i}" value="${escapeAttr((cu.workImages||[])[i]||"")}"></div>`).join("");
+  objEditor("toolFields",cu.tools,[{key:"name",label:"Tool name"},{key:"logo",label:"Logo URL"}]);
+}
+document.querySelector('[data-save="process"]').addEventListener("click",async()=>{const cu=getCustom(); cu.process[activeLang.process]=readPairs("processFields"); persistCustom(); await saveStore("Process saved");});
+document.querySelector('[data-save="testimonials"]').addEventListener("click",async()=>{const cu=getCustom(); cu.quotes[activeLang.testimonials]=readPairs("testimonialFields"); persistCustom(); await saveStore("Testimonials saved");});
+document.querySelector('[data-add="testimonials"]').addEventListener("click",()=>{const cu=getCustom(),lang=activeLang.testimonials; cu.quotes[lang].push(["","","",""]); pairEditor("testimonialFields",cu.quotes[lang],["Quote","Name","Role / Company","Photo URL"]);});
+document.querySelector('[data-save="blog"]').addEventListener("click",async()=>{const cu=getCustom(); cu.blog=readObjs("blogFields"); persistCustom(); await saveStore("Blog saved");});
+document.querySelector('[data-add="blog"]').addEventListener("click",()=>{const cu=getCustom(); cu.blog.unshift({tag:"Blog",date:new Date().toISOString().slice(0,10),title:"New post",title_bn:"",desc:"",desc_bn:"",image:"",link:"#"}); objEditor("blogFields",cu.blog,BLOG_FIELDS);});
+document.querySelector('[data-add="tools"]').addEventListener("click",()=>{const cu=getCustom(); cu.tools.push({name:"New Tool",logo:""}); objEditor("toolFields",cu.tools,[{key:"name",label:"Tool name"},{key:"logo",label:"Logo URL"}]);});
+document.querySelector('[data-save="photos"]').addEventListener("click",async()=>{const cu=getCustom(); cu.heroPhoto=document.getElementById("heroPhotoUrl").value.trim(); cu.workImages=[...document.querySelectorAll("[data-work-img]")].map(el=>el.value.trim()); cu.tools=readObjs("toolFields"); persistCustom(); await saveStore("Photos & tools saved");});
+document.getElementById("heroPhotoFile").addEventListener("change",async(e)=>{const f=e.target.files[0]; if(!f)return; try{const {url}=await apiUpload(f); document.getElementById("heroPhotoUrl").value=url; showToast("Photo uploaded, now Save");}catch(err){if(err.message!=="Session expired")showToast("Upload failed: "+err.message,true);}});
+
 
 })();

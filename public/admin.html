@@ -156,6 +156,10 @@ html[data-theme="dark"] .view-site-link{color:#a5b4fc;}
       <button class="tab-btn" data-tab="services">Services</button>
       <button class="tab-btn" data-tab="skills">Technologies</button>
       <button class="tab-btn" data-tab="projects">Selected Work</button>
+      <button class="tab-btn" data-tab="process">Design Process</button>
+      <button class="tab-btn" data-tab="testimonials">Testimonials</button>
+      <button class="tab-btn" data-tab="blog">Blog Posts</button>
+      <button class="tab-btn" data-tab="photos">Photos &amp; Tools</button>
       <button class="tab-btn" data-tab="contact">Contact Info</button>
       <button class="tab-btn" data-tab="social">Social Media Links</button>
       <button class="tab-btn" data-tab="nav">Navigation Menu</button>
@@ -214,6 +218,37 @@ html[data-theme="dark"] .view-site-link{color:#a5b4fc;}
       </section>
 
       <!-- CONTACT -->
+
+      <section class="panel" data-panel="process">
+        <div class="panel-head"><h2>Design Process</h2><p>5 steps shown on the homepage. Edit title and description per language.</p></div>
+        <div class="lang-tabs" data-lang-tabs="process"></div>
+        <div id="processFields"></div>
+        <div class="save-bar"><button class="btn btn-sm" data-save="process">Save Process</button></div>
+      </section>
+      <section class="panel" data-panel="testimonials">
+        <div class="panel-head"><h2>Testimonials</h2><p>Quote cards shown on the homepage.</p></div>
+        <div class="lang-tabs" data-lang-tabs="testimonials"></div>
+        <div id="testimonialFields"></div>
+        <button class="btn btn-ghost btn-sm add-item-btn" data-add="testimonials">+ Add Testimonial</button>
+        <div class="save-bar"><button class="btn btn-sm" data-save="testimonials">Save Testimonials</button></div>
+      </section>
+      <section class="panel" data-panel="blog">
+        <div class="panel-head"><h2>Blog Posts</h2><p>Add, edit or delete blog cards shown on the homepage.</p></div>
+        <div id="blogFields"></div>
+        <button class="btn btn-ghost btn-sm add-item-btn" data-add="blog">+ Add Blog Post</button>
+        <div class="save-bar"><button class="btn btn-sm" data-save="blog">Save Blog</button></div>
+      </section>
+      <section class="panel" data-panel="photos">
+        <div class="panel-head"><h2>Photos &amp; Tools</h2><p>Hero photo, Selected Work images, and Technologies logos.</p></div>
+        <div class="field"><label>Hero photo URL</label><input type="text" id="heroPhotoUrl" placeholder="https://..."></div>
+        <div class="field"><label>Or upload hero photo</label><input type="file" id="heroPhotoFile" accept="image/*"></div>
+        <div id="workImageFields"></div>
+        <h3 style="margin:18px 0 10px;">Technologies (name + logo URL)</h3>
+        <div id="toolFields"></div>
+        <button class="btn btn-ghost btn-sm add-item-btn" data-add="tools">+ Add Tool</button>
+        <div class="save-bar"><button class="btn btn-sm" data-save="photos">Save Photos &amp; Tools</button></div>
+      </section>
+
       <section class="panel" data-panel="contact">
         <div class="panel-head"><h2>Contact Information</h2><p>Email and phone shown across the site. Address text can be translated per language below.</p></div>
         <div class="field"><label>Email</label><input type="email" id="c_email"></div>
