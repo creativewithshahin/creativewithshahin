@@ -11,6 +11,7 @@ try{
   var l=localStorage.getItem("cws-lang"); if(["bn","en","hi","ar","es"].indexOf(l)>-1){document.documentElement.lang=l;document.documentElement.dir=(l==="ar"?"rtl":"ltr");}
 }catch(e){}
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f4f3fb;--ink:#1b1b2e;--muted:#7a7a92;--faint:#a3a3ba;
@@ -215,6 +216,13 @@ html[data-theme="dark"] .work .media.has-img{filter:none}
 .admin-link:hover{color:var(--ink)}
 .quote .stars{color:#f5b301;font-size:11px;letter-spacing:2px;margin-top:4px}
 .quote .who img.av{object-fit:cover}
+
+/* 3-font system: Sora display, Inter body, Space Grotesk accent; Hind Siliguri for Bangla */
+:root{--font-display:"Sora","Inter",sans-serif;--font-body:"Inter",system-ui,sans-serif;--font-accent:"Space Grotesk","Inter",sans-serif}
+body{font-family:var(--font-body)}
+h1,h2,h3,.brand b,.role,.badge b,.impact b{font-family:var(--font-display)}
+.eyebrow,.links a,.btn,.cta,.tag,.step .num,.stat b,.trusted a,.admin-link,.lang{font-family:var(--font-accent)}
+html[lang="bn"] body,html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,html[lang="bn"] .brand b,html[lang="bn"] .role,html[lang="bn"] .eyebrow,html[lang="bn"] .links a,html[lang="bn"] .btn,html[lang="bn"] .cta,html[lang="bn"] .tag,html[lang="bn"] .stat b{font-family:"Hind Siliguri","Inter",sans-serif}
 </style>
 </head>
 <body>
