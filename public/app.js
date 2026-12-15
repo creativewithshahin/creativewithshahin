@@ -60,9 +60,9 @@ function renderDynamicContent(lang){
 
   // portfolio
   const portfolioGrid = document.getElementById("portfolioGrid");
-  portfolioGrid.innerHTML = data.portfolio.map(p => `
+  portfolioGrid.innerHTML = data.portfolio.map((p,idx) => `
     <div class="project-card glass reveal in">
-      <div class="project-media">${svgIcon(p.icon)}</div>
+      <div class="project-media pm-${(idx%3)+1}">${svgIcon(p.icon)}<span class="pm-tag">${p.tag}</span></div>
       <div class="project-body">
         <span class="project-tag">${p.tag}</span>
         <h3>${p.title}</h3>
