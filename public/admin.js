@@ -14,9 +14,9 @@ let store = { translations:{}, content:{}, settings:{} };
 function showToast(msg, isError){
   const t = document.getElementById("toast");
   t.textContent = msg || "Saved";
-  t.style.background = isError ? "rgba(239,68,68,0.16)" : "rgba(16,185,129,0.16)";
-  t.style.borderColor = isError ? "rgba(239,68,68,0.4)" : "rgba(16,185,129,0.4)";
-  t.style.color = isError ? "#f87171" : "#34d399";
+  t.style.background = isError ? "rgba(255,228,230,0.95)" : "rgba(209,250,229,0.95)";
+  t.style.borderColor = isError ? "rgba(225,29,72,0.4)" : "rgba(5,150,105,0.4)";
+  t.style.color = isError ? "#9f1239" : "#065f46";
   t.classList.add("show");
   setTimeout(()=> t.classList.remove("show"), 2600);
 }
@@ -138,6 +138,20 @@ document.querySelectorAll(".tab-btn[data-tab]").forEach(btn=>{
 document.getElementById("sidebarToggle").addEventListener("click", ()=>{
   document.getElementById("sidebar").classList.toggle("open");
 });
+
+// ---------------- THEME (light liquid-glass default, dark optional) ----------------
+const themeToggleAdmin = document.getElementById("themeToggleAdmin");
+function applyAdminTheme(theme){
+  document.documentElement.dataset.theme = theme;
+  try{ localStorage.setItem("cws_admin_theme", theme); }catch(e){}
+  if(themeToggleAdmin) themeToggleAdmin.innerHTML = theme === "dark" ? "&#9728;&nbsp; Light mode" : "&#9790;&nbsp; Dark mode";
+}
+applyAdminTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+if(themeToggleAdmin){
+  themeToggleAdmin.addEventListener("click", ()=>{
+    applyAdminTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  });
+}
 
 // ---------------- LANGUAGE TABS ----------------
 const activeLang = {};
@@ -300,42 +314,6 @@ function readArrayEditor(schemaKey){
   return items;
 }
 
-// ---------------- GALLERY IMAGES ----------------
-function renderGalleryFields(){
-  const container = document.getElementById("galleryFields");
-  container.innerHTML = [0,1,2,3].map(i => `
-    <div class="field">
-      <label>Photo ${i+1}</label>
-      <div class="img-upload">
-        <div class="img-preview" id="galleryPreview${i}">${SETTINGS.galleryImages[i] ? `<img src="${SETTINGS.galleryImages[i]}">` : ""}</div>
-        <input type="file" accept="image/*" data-gallery-idx="${i}">
-        ${SETTINGS.galleryImages[i] ? `<button type="button" class="btn btn-ghost btn-sm" data-gallery-clear="${i}">Remove</button>` : ""}
-      </div>
-    </div>`).join("");
-
-  container.querySelectorAll("[data-gallery-idx]").forEach(input=>{
-    input.addEventListener("change", async (e)=>{
-      const idx = parseInt(input.getAttribute("data-gallery-idx"), 10);
-      const file = e.target.files[0];
-      if(!file) return;
-      try{
-        const { url } = await apiUpload(file);
-        SETTINGS.galleryImages[idx] = url;
-        renderGalleryFields();
-      }catch(err){
-        if(err.message !== "Session expired") showToast("Upload failed: " + err.message, true);
-      }
-    });
-  });
-  container.querySelectorAll("[data-gallery-clear]").forEach(btn=>{
-    btn.addEventListener("click", ()=>{
-      const idx = parseInt(btn.getAttribute("data-gallery-clear"), 10);
-      SETTINGS.galleryImages[idx] = null;
-      renderGalleryFields();
-    });
-  });
-}
-
 // ---------------- SOCIAL ----------------
 const SOCIAL_LABELS = {
   facebook:"Facebook", instagram:"Instagram", linkedin:"LinkedIn", youtube:"YouTube",
@@ -401,8 +379,6 @@ function renderAllPanels(){
     renderArrayEditor(schemaKey, activeLang[schema.panel]);
   });
 
-  renderGalleryFields();
-
   document.getElementById("c_email").value = SETTINGS.contact.email;
   document.getElementById("c_phone").value = SETTINGS.contact.phone;
   buildLangTabs("contact", (lang)=> renderKeyValueForm("contactFields", [{key:"contact_address_value", label:"Address text (translated per language)", textarea:true}], translations[lang]));
@@ -457,11 +433,6 @@ Object.keys(ARRAY_SCHEMAS).forEach(schemaKey=>{
     store.content[lang] = {...(store.content[lang]||{}), [schema.path]: items};
     await saveStore(schema.panel[0].toUpperCase()+schema.panel.slice(1)+" saved");
   });
-});
-
-document.querySelector('[data-save="gallery"]').addEventListener("click", async ()=>{
-  store.settings.galleryImages = SETTINGS.galleryImages;
-  await saveStore("Gallery images saved");
 });
 
 document.querySelector('[data-save="contact"]').addEventListener("click", async ()=>{
