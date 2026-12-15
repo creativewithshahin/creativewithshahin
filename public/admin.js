@@ -194,14 +194,12 @@ function readKeyValueForm(containerId){
 const HERO_FIELDS = [
   {key:"hero_eyebrow", label:"Eyebrow tag (small text above the name)"},
   {key:"hero_h1", label:"Full name (large heading)"},
-  {key:"hero_h1_grad", label:"Brand name (gradient text under the name)"},
   {key:"hero_tagline", label:"Tagline", textarea:true},
   {key:"hero_cta_contact", label:"\"Contact\" button text"},
   {key:"hero_cta_portfolio", label:"\"View work\" button text"},
   {key:"stat_services", label:"Stat label: Services"},
   {key:"stat_skills", label:"Stat label: Core Skills"},
-  {key:"stat_location", label:"Stat label: Location"},
-  {key:"scroll_hint", label:"Scroll hint text"}
+  {key:"stat_location", label:"Location (About stat)"},
 ];
 function loadHero(lang){ renderKeyValueForm("heroFields", HERO_FIELDS, translations[lang]); }
 
@@ -233,22 +231,14 @@ const ARRAY_SCHEMAS = {
     ],
     newItem:()=>({icon:"sparkles", title:"New Service", desc:""})
   },
-  skills: {panel:"skills", containerId:"skillsFields", path:"skills",
-    fields:[
-      {key:"name", label:"Skill name"},
-      {key:"level", label:"Proficiency % (0-100)", number:true}
-    ],
-    newItem:()=>({name:"New Skill", level:80})
-  },
   projects: {panel:"projects", containerId:"projectsFields", path:"portfolio",
     fields:[
-      {key:"icon", label:"Icon", select:ICON_OPTIONS},
       {key:"tag", label:"Tag / category"},
       {key:"title", label:"Title"},
       {key:"desc", label:"Description", textarea:true},
       {key:"image", label:"Image URL"}
     ],
-    newItem:()=>({icon:"trend", tag:"", title:"New Project", desc:""})
+    newItem:()=>({tag:"", title:"New Project", desc:"", image:""})
   }
 };
 
@@ -300,7 +290,7 @@ function readArrayEditor(schemaKey){
 const SOCIAL_LABELS = {
   facebook:"Facebook", instagram:"Instagram", linkedin:"LinkedIn", youtube:"YouTube",
   tiktok:"TikTok", whatsapp:"WhatsApp", telegram:"Telegram", twitter:"X (Twitter)",
-  github:"GitHub", email:"Email (mailto link)"
+  github:"GitHub"
 };
 function renderSocialFields(){
   const container = document.getElementById("socialFields");
@@ -316,16 +306,6 @@ function renderBrandingFields(){
   document.getElementById("b_logoText").value = SETTINGS.logoText;
   document.getElementById("b_logoPreview").innerHTML = SETTINGS.logoImage ? `<img src="${SETTINGS.logoImage}">` : "";
   document.getElementById("b_faviconPreview").innerHTML = SETTINGS.favicon ? `<img src="${SETTINGS.favicon}">` : "";
-  renderColorFields();
-}
-const COLOR_LABELS = {primary:"Primary", secondary:"Secondary", accent:"Accent", success:"Success", warning:"Warning", danger:"Danger"};
-function renderColorFields(){
-  const container = document.getElementById("colorFields");
-  container.innerHTML = Object.keys(COLOR_LABELS).map(key => `
-    <div>
-      <input type="color" data-color-field="${key}" value="${SETTINGS.colors[key]}">
-      <div class="hint" style="text-align:center;">${COLOR_LABELS[key]}</div>
-    </div>`).join("");
 }
 
 document.getElementById("b_logoFile").addEventListener("change", async (e)=>{
@@ -363,8 +343,8 @@ function renderAllPanels(){
 
   document.getElementById("c_email").value = SETTINGS.contact.email;
   document.getElementById("c_phone").value = SETTINGS.contact.phone;
-  buildLangTabs("contact", (lang)=> renderKeyValueForm("contactFields", [{key:"contact_address_value", label:"Address text (translated per language)", textarea:true}], translations[lang]));
-  renderKeyValueForm("contactFields", [{key:"contact_address_value", label:"Address text (translated per language)", textarea:true}], translations[activeLang.contact]);
+  buildLangTabs("contact", (lang)=> renderKeyValueForm("contactFields", [{key:"contact_subtitle",label:"Contact heading"},{key:"contact_email_label",label:"Email label"},{key:"contact_phone_label",label:"Phone label"},{key:"contact_address_label",label:"Location label"},{key:"contact_address_value", label:"Location text", textarea:true},{key:"form_name",label:"Form: name placeholder"},{key:"form_email",label:"Form: email placeholder"},{key:"form_message",label:"Form: message placeholder"},{key:"form_submit",label:"Form: send button"},{key:"form_note",label:"Form note",textarea:true},{key:"footer_tagline",label:"Footer tagline"},{key:"footer_rights",label:"Footer rights text"}], translations[lang]));
+  renderKeyValueForm("contactFields", [{key:"contact_subtitle",label:"Contact heading"},{key:"contact_email_label",label:"Email label"},{key:"contact_phone_label",label:"Phone label"},{key:"contact_address_label",label:"Location label"},{key:"contact_address_value", label:"Location text", textarea:true},{key:"form_name",label:"Form: name placeholder"},{key:"form_email",label:"Form: email placeholder"},{key:"form_message",label:"Form: message placeholder"},{key:"form_submit",label:"Form: send button"},{key:"form_note",label:"Form note",textarea:true},{key:"footer_tagline",label:"Footer tagline"},{key:"footer_rights",label:"Footer rights text"}], translations[activeLang.contact]);
 
   renderSocialFields();
   renderBrandingFields();
@@ -441,13 +421,9 @@ document.querySelector('[data-save="social"]').addEventListener("click", async (
 
 document.querySelector('[data-save="branding"]').addEventListener("click", async ()=>{
   SETTINGS.logoText = document.getElementById("b_logoText").value || "CS";
-  document.querySelectorAll("[data-color-field]").forEach(el=>{
-    SETTINGS.colors[el.getAttribute("data-color-field")] = el.value;
-  });
   store.settings.logoText = SETTINGS.logoText;
   store.settings.logoImage = SETTINGS.logoImage;
   store.settings.favicon = SETTINGS.favicon;
-  store.settings.colors = {...SETTINGS.colors};
   await saveStore("Branding saved");
 });
 
@@ -512,8 +488,8 @@ document.getElementById("resetBtn").addEventListener("click", async ()=>{
 const CUSTOM_DEFAULTS={
  process:{en:[["Discover","Understanding your brand, audience and goals before anything is made."],["Strategy","Planning content, ads and design direction with clear targets."],["Create","Designing visuals and editing videos that stop the scroll."],["Launch","Publishing, boosting and setting up campaigns the right way."],["Grow","Checking results, improving what works and scaling up."]],
  bn:[["বোঝা","কাজ শুরুর আগে আপনার ব্র্যান্ড, অডিয়েন্স আর লক্ষ্য বুঝে নিই।"],["পরিকল্পনা","কনটেন্ট, বিজ্ঞাপন আর ডিজাইনের দিক ঠিক করি স্পষ্ট লক্ষ্য নিয়ে।"],["তৈরি","স্ক্রল থামিয়ে দেওয়ার মতো ভিজ্যুয়াল ডিজাইন আর ভিডিও এডিট করি।"],["প্রকাশ","সঠিকভাবে পোস্ট, বুস্ট আর ক্যাম্পেইন সেটআপ করি।"],["বৃদ্ধি","ফলাফল দেখে ভালোটা আরো ভালো করে স্কেল করি।"]]},
- quotes:{en:[["ShaHin RaHman understood our brand quickly. The designs and ads brought real customers, not just likes.","Client","E-commerce Brand",""],["Fast delivery and premium quality. Our reels started getting far more reach after his edits.","Client","Content Creator",""],["Clean design, honest communication and work delivered on time. Highly recommended.","Client","Small Business Owner",""]],
- bn:[["ShaHin RaHman আমাদের ব্র্যান্ড দ্রুত বুঝে নিয়েছেন।","ক্লায়েন্ট","ই-কমার্স ব্র্যান্ড",""],["দ্রুত ডেলিভারি আর প্রিমিয়াম কোয়ালিটি।","ক্লায়েন্ট","কনটেন্ট ক্রিয়েটর",""],["পরিষ্কার ডিজাইন, সৎ যোগাযোগ আর সময়মতো কাজ।","ক্লায়েন্ট","ছোট ব্যবসার মালিক",""]]},
+ quotes:{en:[["ShaHin RaHman understood our brand quickly. The designs and ads brought real customers, not just likes.","Client","E-commerce Brand","https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80&auto=format&fit=crop"],["Fast delivery and premium quality. Our reels started getting far more reach after his edits.","Client","Content Creator","https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80&auto=format&fit=crop"],["Clean design, honest communication and work delivered on time. Highly recommended.","Client","Small Business Owner","https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80&auto=format&fit=crop"]],
+ bn:[["ShaHin RaHman আমাদের ব্র্যান্ড দ্রুত বুঝে নিয়েছেন।","ক্লায়েন্ট","ই-কমার্স ব্র্যান্ড","https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80&auto=format&fit=crop"],["দ্রুত ডেলিভারি আর প্রিমিয়াম কোয়ালিটি।","ক্লায়েন্ট","কনটেন্ট ক্রিয়েটর","https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80&auto=format&fit=crop"],["পরিষ্কার ডিজাইন, সৎ যোগাযোগ আর সময়মতো কাজ।","ক্লায়েন্ট","ছোট ব্যবসার মালিক","https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80&auto=format&fit=crop"]]},
  blog:[
   {tag:"Tech Tips",date:"2026-12-15",title:"Google storage full? Free up space without paying",title_bn:"Google storage ভরে গেছে? টাকা না দিয়ে জায়গা খালি করুন",desc:"Simple steps to clean Drive, Gmail and Photos.",desc_bn:"Drive, Gmail আর Photos পরিষ্কার করার সহজ উপায়।",image:"https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&q=80&auto=format&fit=crop",link:"#"},
   {tag:"Facebook",date:"2026-12-14",title:"Check if someone is logged into your Facebook",title_bn:"Facebook-এ কেউ login করেছে কিনা দেখুন",desc:"See every logged-in device and log out unknown ones.",desc_bn:"সব logged-in device দেখুন, অচেনাগুলো logout করুন।",image:"https://images.unsplash.com/photo-1611926653458-09294b3142bf?w=800&q=80&auto=format&fit=crop",link:"#"},
@@ -545,7 +521,6 @@ function renderCustomPanels(){
   pairEditor("testimonialFields",cu.quotes[activeLang.testimonials]||cu.quotes.en,["Quote","Name","Role / Company","Photo URL"]);
   objEditor("blogFields",cu.blog,BLOG_FIELDS);
   document.getElementById("heroPhotoUrl").value=cu.heroPhoto||"";
-  document.getElementById("workImageFields").innerHTML=[0,1,2].map(i=>`<div class="field"><label>Selected Work image ${i+1} URL</label><input type="text" data-work-img="${i}" value="${escapeAttr((cu.workImages||[])[i]||"")}"></div>`).join("");
   objEditor("toolFields",cu.tools,[{key:"name",label:"Tool name"},{key:"logo",label:"Logo URL"}]);
 }
 document.querySelector('[data-save="process"]').addEventListener("click",async()=>{const cu=getCustom(); cu.process[activeLang.process]=readPairs("processFields"); persistCustom(); await saveStore("Process saved");});
@@ -554,7 +529,13 @@ document.querySelector('[data-add="testimonials"]').addEventListener("click",()=
 document.querySelector('[data-save="blog"]').addEventListener("click",async()=>{const cu=getCustom(); cu.blog=readObjs("blogFields"); persistCustom(); await saveStore("Blog saved");});
 document.querySelector('[data-add="blog"]').addEventListener("click",()=>{const cu=getCustom(); cu.blog.unshift({tag:"Blog",date:new Date().toISOString().slice(0,10),title:"New post",title_bn:"",desc:"",desc_bn:"",image:"",link:"#"}); objEditor("blogFields",cu.blog,BLOG_FIELDS);});
 document.querySelector('[data-add="tools"]').addEventListener("click",()=>{const cu=getCustom(); cu.tools.push({name:"New Tool",logo:""}); objEditor("toolFields",cu.tools,[{key:"name",label:"Tool name"},{key:"logo",label:"Logo URL"}]);});
-document.querySelector('[data-save="photos"]').addEventListener("click",async()=>{const cu=getCustom(); cu.heroPhoto=document.getElementById("heroPhotoUrl").value.trim(); cu.workImages=[...document.querySelectorAll("[data-work-img]")].map(el=>el.value.trim()); cu.tools=readObjs("toolFields"); persistCustom(); await saveStore("Photos & tools saved");});
+const HEADING_FIELDS=[["process","Nav: Process"],["testimonials","Nav: Testimonials"],["blog","Nav: Blog"],["creatingFor","Hero: Creating for"],["whatIDo","Services eyebrow"],["servicesOffer","Services heading"],["toolsSkills","Technologies eyebrow"],["technologies","Technologies heading"],["featured","Work eyebrow"],["selectedWork","Work heading"],["viewAll","View all projects"],["myProcess","Process eyebrow"],["designProcess","Process heading"],["testimonialsEyebrow","Testimonials eyebrow"],["whatClientsSay","Testimonials heading"],["blogEyebrow","Blog eyebrow"],["latestBlog","Blog heading"],["readMore","Blog read more"],["letsConnect","Contact eyebrow"],["yourProject","Form: project placeholder"]];
+const HEADING_DEFAULTS={en:{process:"Process",testimonials:"Testimonials",blog:"Blog",creatingFor:"Creating for",whatIDo:"WHAT I DO",servicesOffer:"Services I Offer",toolsSkills:"TOOLS & SKILLS",technologies:"Technologies I Use",featured:"FEATURED PROJECTS",selectedWork:"Selected Work",viewAll:"View All Projects",myProcess:"MY PROCESS",designProcess:"Design Process I Follow",testimonialsEyebrow:"TESTIMONIALS",whatClientsSay:"What Clients Say",blogEyebrow:"BLOG",latestBlog:"Latest Blog",readMore:"Read More",letsConnect:"LET'S CONNECT",yourProject:"Your Project"},bn:{process:"প্রসেস",testimonials:"মতামত",blog:"ব্লগ",creatingFor:"যাদের জন্য তৈরি করি",whatIDo:"আমি যা করি",servicesOffer:"আমার সার্ভিসসমূহ",toolsSkills:"টুলস ও দক্ষতা",technologies:"আমি যেসব টেকনোলজি ব্যবহার করি",featured:"নির্বাচিত প্রজেক্ট",selectedWork:"নির্বাচিত কাজ",viewAll:"সব প্রজেক্ট দেখুন",myProcess:"আমার প্রসেস",designProcess:"আমি যে প্রসেস অনুসরণ করি",testimonialsEyebrow:"মতামত",whatClientsSay:"ক্লায়েন্টরা যা বলেন",blogEyebrow:"ব্লগ",latestBlog:"সর্বশেষ ব্লগ",readMore:"আরো পড়ুন",letsConnect:"যোগাযোগ করুন",yourProject:"আপনার প্রজেক্ট"}};
+function loadHeadings(lang){const cu=getCustom();cu.headings=cu.headings||{};const data={...(HEADING_DEFAULTS[lang]||HEADING_DEFAULTS.en),...(cu.headings[lang]||{})};renderKeyValueForm("headingFields",HEADING_FIELDS.map(x=>({key:x[0],label:x[1]})),data);}
+buildLangTabs("headings",loadHeadings);loadHeadings(activeLang.headings);
+document.querySelector('[data-save="headings"]').addEventListener("click",async()=>{const cu=getCustom();cu.headings=cu.headings||{};cu.headings[activeLang.headings]=readKeyValueForm("headingFields");persistCustom();await saveStore("Headings saved");});
+document.querySelector('[data-save="tools"]').addEventListener("click",async()=>{const cu=getCustom();cu.tools=readObjs("toolFields");persistCustom();await saveStore("Technologies saved");});
+document.querySelector('[data-save="photos"]').addEventListener("click",async()=>{const cu=getCustom(); cu.heroPhoto=document.getElementById("heroPhotoUrl").value.trim();  persistCustom(); await saveStore("Hero photo saved");});
 document.getElementById("heroPhotoFile").addEventListener("change",async(e)=>{const f=e.target.files[0]; if(!f)return; try{const {url}=await apiUpload(f); document.getElementById("heroPhotoUrl").value=url; showToast("Photo uploaded, now Save");}catch(err){if(err.message!=="Session expired")showToast("Upload failed: "+err.message,true);}});
 
 

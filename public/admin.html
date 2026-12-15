@@ -154,16 +154,17 @@ html[data-theme="dark"] .view-site-link{color:#a5b4fc;}
       <button class="tab-btn active" data-tab="hero">Hero Section</button>
       <button class="tab-btn" data-tab="about">About Section</button>
       <button class="tab-btn" data-tab="services">Services</button>
-      <button class="tab-btn" data-tab="skills">Technologies</button>
+      <button class="tab-btn" data-tab="skills">Technologies I Use</button>
       <button class="tab-btn" data-tab="projects">Selected Work</button>
       <button class="tab-btn" data-tab="process">Design Process</button>
       <button class="tab-btn" data-tab="testimonials">Testimonials</button>
       <button class="tab-btn" data-tab="blog">Blog Posts</button>
-      <button class="tab-btn" data-tab="photos">Photos &amp; Tools</button>
+      <button class="tab-btn" data-tab="photos">Hero Photo</button>
+      <button class="tab-btn" data-tab="headings">Section Headings</button>
       <button class="tab-btn" data-tab="contact">Contact Info</button>
       <button class="tab-btn" data-tab="social">Social Media Links</button>
       <button class="tab-btn" data-tab="nav">Navigation Menu</button>
-      <button class="tab-btn" data-tab="branding">Logo, Favicon &amp; Colors</button>
+      <button class="tab-btn" data-tab="branding">Logo &amp; Favicon</button>
       <button class="tab-btn" data-tab="seo">SEO</button>
       <button class="tab-btn" data-tab="security">Security &amp; Backup</button>
       <div class="sidebar-foot">
@@ -192,20 +193,19 @@ html[data-theme="dark"] .view-site-link{color:#a5b4fc;}
 
       <!-- SERVICES -->
       <section class="panel" data-panel="services">
-        <div class="panel-head"><h2>Services</h2><p>The service cards shown in the Services section.</p></div>
+        <div class="panel-head"><h2>Services</h2><p>Service cards shown on the homepage. The badge count uses the total number of services.</p></div>
         <div class="lang-tabs" data-lang-tabs="services"></div>
         <div id="servicesFields"></div>
         <button class="btn btn-ghost btn-sm add-item-btn" data-add="services">+ Add Service</button>
         <div class="save-bar"><button class="btn btn-sm" data-save="services">Save Services</button></div>
       </section>
 
-      <!-- SKILLS -->
+      <!-- TECHNOLOGIES -->
       <section class="panel" data-panel="skills">
-        <div class="panel-head"><h2>Technologies / Skills</h2><p>Skill name and proficiency percentage shown in the reference slots.</p></div>
-        <div class="lang-tabs" data-lang-tabs="skills"></div>
-        <div id="skillsFields"></div>
-        <button class="btn btn-ghost btn-sm add-item-btn" data-add="skills">+ Add Skill</button>
-        <div class="save-bar"><button class="btn btn-sm" data-save="skills">Save Skills</button></div>
+        <div class="panel-head"><h2>Technologies I Use</h2><p>Tool name and original logo shown in the Technologies section.</p></div>
+        <div id="toolFields"></div>
+        <button class="btn btn-ghost btn-sm add-item-btn" data-add="tools">+ Add Tool</button>
+        <div class="save-bar"><button class="btn btn-sm" data-save="tools">Save Technologies</button></div>
       </section>
 
       <!-- PROJECTS -->
@@ -239,14 +239,16 @@ html[data-theme="dark"] .view-site-link{color:#a5b4fc;}
         <div class="save-bar"><button class="btn btn-sm" data-save="blog">Save Blog</button></div>
       </section>
       <section class="panel" data-panel="photos">
-        <div class="panel-head"><h2>Photos &amp; Tools</h2><p>Hero photo, Selected Work images, and Technologies logos.</p></div>
+        <div class="panel-head"><h2>Hero Photo</h2><p>The large photo shown in the hero section. Selected Work images are edited in Selected Work.</p></div>
         <div class="field"><label>Hero photo URL</label><input type="text" id="heroPhotoUrl" placeholder="https://..."></div>
         <div class="field"><label>Or upload hero photo</label><input type="file" id="heroPhotoFile" accept="image/*"></div>
-        <div id="workImageFields"></div>
-        <h3 style="margin:18px 0 10px;">Technologies (name + logo URL)</h3>
-        <div id="toolFields"></div>
-        <button class="btn btn-ghost btn-sm add-item-btn" data-add="tools">+ Add Tool</button>
-        <div class="save-bar"><button class="btn btn-sm" data-save="photos">Save Photos &amp; Tools</button></div>
+        <div class="save-bar"><button class="btn btn-sm" data-save="photos">Save Hero Photo</button></div>
+      </section>
+      <section class="panel" data-panel="headings">
+        <div class="panel-head"><h2>Section Headings</h2><p>Every heading and label visitors see on the homepage, per language.</p></div>
+        <div class="lang-tabs" data-lang-tabs="headings"></div>
+        <div id="headingFields"></div>
+        <div class="save-bar"><button class="btn btn-sm" data-save="headings">Save Headings</button></div>
       </section>
 
       <section class="panel" data-panel="contact">
@@ -260,14 +262,14 @@ html[data-theme="dark"] .view-site-link{color:#a5b4fc;}
 
       <!-- SOCIAL -->
       <section class="panel" data-panel="social">
-        <div class="panel-head"><h2>Social Media Links</h2><p>These update the icons in both the Contact section and the Footer.</p></div>
+        <div class="panel-head"><h2>Social Media Links</h2><p>Links shown in the hero platform row and the Contact section.</p></div>
         <div id="socialFields"></div>
         <div class="save-bar"><button class="btn btn-sm" data-save="social">Save Social Links</button></div>
       </section>
 
       <!-- NAV -->
       <section class="panel" data-panel="nav">
-        <div class="panel-head"><h2>Navigation Menu</h2><p>Home, About, Services, Work and Contact labels, per language.</p></div>
+        <div class="panel-head"><h2>Navigation Menu</h2><p>All menu labels visitors see, per language.</p></div>
         <div class="lang-tabs" data-lang-tabs="nav"></div>
         <div id="navFields"></div>
         <div class="save-bar"><button class="btn btn-sm" data-save="nav">Save Navigation</button></div>
@@ -275,7 +277,7 @@ html[data-theme="dark"] .view-site-link{color:#a5b4fc;}
 
       <!-- BRANDING -->
       <section class="panel" data-panel="branding">
-        <div class="panel-head"><h2>Logo, Favicon &amp; Brand Colors</h2><p>Visual identity used across the whole site.</p></div>
+        <div class="panel-head"><h2>Logo &amp; Favicon</h2><p>Logo shown in the header and footer, and the browser-tab icon.</p></div>
         <div class="field"><label>Logo text (used if no logo image is set)</label><input type="text" id="b_logoText" maxlength="4"></div>
         <div class="field">
           <label>Logo image (optional, replaces the text badge)</label>
@@ -285,16 +287,13 @@ html[data-theme="dark"] .view-site-link{color:#a5b4fc;}
           <label>Favicon (small icon shown in the browser tab)</label>
           <div class="img-upload"><div class="img-preview" id="b_faviconPreview"></div><input type="file" id="b_faviconFile" accept="image/*"></div>
         </div>
-        <div class="field">
-          <label>Brand colors</label>
-          <div class="field-row" id="colorFields"></div>
         </div>
         <div class="save-bar"><button class="btn btn-sm" data-save="branding">Save Branding</button></div>
       </section>
 
       <!-- SEO -->
       <section class="panel" data-panel="seo">
-        <div class="panel-head"><h2>SEO</h2><p>Shown to search engines and social previews.</p></div>
+        <div class="panel-head"><h2>SEO</h2><p>Title and description shown by Google and social previews. Static defaults are already in the page; changes here update them for visitors and crawlers that run JavaScript.</p></div>
         <div class="field"><label>Page Title</label><input type="text" id="seo_title"></div>
         <div class="field"><label>Meta Description</label><textarea id="seo_desc"></textarea></div>
         <div class="save-bar"><button class="btn btn-sm" data-save="seo">Save SEO</button></div>
@@ -312,7 +311,7 @@ html[data-theme="dark"] .view-site-link{color:#a5b4fc;}
           <label class="btn btn-ghost btn-sm" style="cursor:pointer;">Import JSON<input type="file" id="importFile" accept=".json" style="display:none;"></label>
           <button class="btn btn-danger btn-sm" id="resetBtn">Reset Everything to Defaults</button>
         </div>
-        <p class="hint" style="margin-top:14px;">Remember, this data lives in this browser only. Exporting regularly, or sending the exported file to your developer, is the only way to make changes permanent for every visitor.</p>
+        <p class="hint" style="margin-top:14px;">Saved data lives on the server, so every visitor sees it. Export regularly as a backup.</p>
       </section>
     </main>
   </div>
