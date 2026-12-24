@@ -256,6 +256,17 @@ body{font-family:var(--font-body)}
 h1,h2,h3,.brand b,.role,.badge b,.impact b{font-family:var(--font-display)}
 .eyebrow,.links a,.btn,.cta,.tag,.step .num,.stat b,.trusted a,.admin-link,.lang{font-family:var(--font-accent)}
 html[lang="bn"] body,html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,html[lang="bn"] .brand b,html[lang="bn"] .role,html[lang="bn"] .eyebrow,html[lang="bn"] .links a,html[lang="bn"] .btn,html[lang="bn"] .cta,html[lang="bn"] .tag,html[lang="bn"] .stat b{font-family:"Hind Siliguri","Inter",sans-serif}
+
+.proj-group{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:20px 0 0}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.proj{display:block;border-radius:15px;overflow:hidden;background:var(--glass2);border:1px solid var(--hair);box-shadow:0 6px 18px rgba(105,95,180,.07);transition:.25s}
+.proj:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(105,95,180,.16)}
+.proj .thumb{height:110px;display:grid;place-items:center;color:#fff;font-family:var(--font-display);font-weight:800;font-size:20px;letter-spacing:-.01em;text-align:center;padding:12px}
+.proj .body{padding:13px 15px 15px}
+.proj h3{font-size:12px;font-weight:650}
+.proj p{font-size:9.5px;line-height:1.6;color:var(--muted);margin-top:4px}
+.proj .dl{display:inline-block;margin-top:9px;font-size:9px;font-weight:700;color:var(--accent)}
+@media(max-width:820px){.proj-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -270,6 +281,7 @@ html[lang="bn"] body,html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,ht
       <a href="#home" data-i18n="nav_home">Home</a>
       <a href="#about" data-i18n="nav_about">About</a>
       <a href="#services" data-i18n="nav_services">Services</a>
+      <a href="#projects">Projects</a>
       <a href="#work" data-i18n="nav_projects">Work</a>
       <a href="#process" data-ref="process">Process</a>
       <a href="#testimonials" data-ref="testimonials">Testimonials</a>
@@ -347,6 +359,20 @@ html[lang="bn"] body,html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,ht
       <h2 data-ref="servicesOffer">Services I Offer</h2>
     </div></div>
     <div class="grid4" id="servicesGrid"><article class="card"><h3>Digital Marketing</h3><p>Complete digital marketing solutions, from ad campaigns to growth strategy.</p></article><article class="card"><h3>Video Editing</h3><p>Professional-grade videos that keep viewers watching.</p></article><article class="card"><h3>Graphic Design</h3><p>Eye-catching visuals that tell your brand story.</p></article><article class="card"><h3>SEO Services</h3><p>Taking your brand to the top of Google search.</p></article></div>
+  </section>
+
+
+  <!-- MY PROJECTS -->
+  <section class="panel rv" id="projects">
+    <div class="head-row"><div>
+      <p class="eyebrow">MY PROJECTS</p>
+      <h2>আমার বানানো Apps ও PDF</h2>
+      <p class="sub">নিজের বানানো প্রতিটা project এখানে। Card-এ click করলেই GitHub-এ যাবে, সেখান থেকে download করতে পারবে।</p>
+    </div><a class="head-link" href="https://github.com/creativewithshahin" target="_blank" rel="noopener">GitHub Profile &#8599;</a></div>
+    <p class="proj-group">📱 Apps</p>
+    <div class="proj-grid"><a class="proj" href="https://github.com/creativewithshahin/Kontohlipi" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(135deg,#0ea5a4,#2563eb)">কণ্ঠলিপি</div><div class="body"><h3>কণ্ঠলিপি — Bangla AI Voice Keyboard</h3><p>বাংলায় বললেই লেখা হয়ে যায়। Android voice keyboard app।</p><span class="dl">GitHub থেকে Download ↗</span></div></a><a class="proj" href="https://github.com/creativewithshahin/shahin-notepad" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(135deg,#10b981,#0ea5a4)">Shahin Notepad</div><div class="body"><h3>Shahin Notepad</h3><p>Mint Liquid Glass design-এর হালকা, সুন্দর Android notepad app।</p><span class="dl">GitHub থেকে Download ↗</span></div></a><div class="proj"><div class="thumb" style="background:linear-gradient(135deg,#7c6cf0,#b07ce8)">ELUNO</div><div class="body"><h3>ELUNO — Personal AI App</h3><p>Gemini-powered personal AI assistant app। এখন private, শীঘ্রই আসছে।</p><span class="dl">Private — Coming Soon</span></div></div><div class="proj"><div class="thumb" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">Page Tracker</div><div class="body"><h3>Page Tracker</h3><p>Facebook Page-এর views, posts আর growth track করার Android app।</p><span class="dl">Coming Soon</span></div></div><a class="proj" href="https://github.com/creativewithshahin/creativewithshahin" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(135deg,#17172b,#5b8def)">creativewithshahin</div><div class="body"><h3>Portfolio Website</h3><p>এই website-এরই source code — Node.js, premium glass UI, SEO-ready।</p><span class="dl">GitHub থেকে Download ↗</span></div></a></div>
+    <p class="proj-group">📄 PDF Books</p>
+    <div class="proj-grid"><a class="proj" href="https://github.com/creativewithshahin/claude-playbook-2027-bangla-pdf" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(135deg,#dc2626,#f97316)">Claude Playbook 2027</div><div class="body"><h3>Claude Playbook 2027 — Bangla PDF</h3><p>শূন্য থেকে Claude শেখা, Prompt Engineering আর Skill দিয়ে ইনকাম। ফ্রি PDF।</p><span class="dl">GitHub থেকে Download ↗</span></div></a><a class="proj" href="https://github.com/creativewithshahin/claude-ai-skill-playbook-2027-bangla" target="_blank" rel="noopener"><div class="thumb" style="background:linear-gradient(135deg,#b45309,#dc2626)">Claude Skill Playbook</div><div class="body"><h3>Claude AI Skill Playbook — Bangla</h3><p>Content, Reel script, design, SEO আর freelancing-এর 30-day Bangla guide।</p><span class="dl">GitHub থেকে Download ↗</span></div></a></div>
   </section>
 
   <!-- TECHNOLOGIES -->
