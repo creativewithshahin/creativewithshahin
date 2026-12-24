@@ -1,3 +1,22 @@
+# ShaHin RaHman (@creativewithshahin)
+
+**Cyber Security · Digital Marketing & SEO · Facebook Ads · Cinematic Video Editing · Motion Graphics · App Development**
+
+বাংলাদেশ থেকে AI, টেক আর ডিজিটাল মার্কেটিং নিয়ে কাজ করি। Facebook Page **Tech With ShaHin** আর **Projukti Shikhi**-তে নিয়মিত টেক টিপস, AI টুল আর ভিডিও এডিটিং শেখাই।
+
+## 📚 Featured
+- **Claude Playbook 2027 Bangla PDF** — শূন্য থেকে Claude শেখা, Prompt Engineering, স্কিল দিয়ে ইনকাম: https://github.com/creativewithshahin/claude-playbook-2027-bangla-pdf
+- 📥 Download page: https://creativewithshahin.github.io/claude-playbook-2027-bangla-pdf/
+
+## 🔗 Connect
+- 🌐 Website: https://creativewithshahin.onrender.com
+- 📘 Facebook: https://www.facebook.com/creativewithshahin · Tech With ShaHin · Projukti Shikhi
+- 📸 Instagram: https://www.instagram.com/creativewithshahin/
+- 💬 WhatsApp: 01343229827
+
+#creativewithshahin #BYDShahin
+
+---
 # creativewithshahin — Backend CMS (free hosting edition)
 
 This is the backend-powered version of the site. The look, layout, animations and
